@@ -1,0 +1,64 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/styles/responsive.scss
+//  Description:  Shared responsive breakpoints and mixins.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+@use 'sass:map';
+
+$breakpoints: (
+	'xs': 500px,
+	'sm': 640px,
+	'md': 768px,
+	'lg': 1060px,
+	'xl': 1280px,
+	'2xl': 1536px,
+);
+
+// Apply styles at a breakpoint and above.
+@mixin size($size) {
+	@if not map.has-key($breakpoints, $size) {
+		@error 'Invalid breakpoint: #{$size}. Valid sizes are: xs, sm, md, lg, xl, 2xl';
+	}
+
+	@media (width >= #{map.get($breakpoints, $size)}) {
+		@content;
+	}
+}
+
+// Apply styles below a breakpoint.
+@mixin below($size) {
+	@if not map.has-key($breakpoints, $size) {
+		@error 'Invalid breakpoint: #{$size}. Valid sizes are: xs, sm, md, lg, xl, 2xl';
+	}
+
+	@media (width < #{map.get($breakpoints, $size)}) {
+		@content;
+	}
+}
+
+// Apply property maps at several breakpoints.
+@mixin respond($styles) {
+	@each $size, $properties in $styles {
+		@include size($size) {
+			@each $property, $value in $properties {
+				#{$property}: $value;
+			}
+		}
+	}
+}

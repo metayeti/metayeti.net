@@ -1,0 +1,42 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/styles/main.scss
+//  Description:  Global styles and stylesheet imports.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+// Font imports must precede emitted CSS rules.
+@use './fonts';
+@use './base';
+@use './theme';
+
+::selection {
+	color: var(--color-sel-fg);
+	background-color: var(--color-sel-bg);
+}
+
+body {
+	color: var(--color-content-fg);
+	background-color: var(--color-global-bg);
+	font-family: var(--font-base);
+}
+
+#metayeti {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}

@@ -2,6 +2,28 @@
 
 Personal homesite/blog/etc.
 
+## Development
+
+Requires Node.js 22.23.4 or newer and npm.
+
+```sh
+npm install
+npm run dev
+```
+
+Run `npm run build` to generate the static site and `npm run preview` to preview the build.
+The project uses Astro and SCSS. See [AGENTS.md](AGENTS.md) for its structure and conventions.
+
+## Content
+
+The reference blog and project listings, Markdown sources, and assets are organized
+together in `content/`. Astro generates the existing `/content/...` URLs for supported
+assets, but does not yet generate blog or project pages. All supported assets in
+`content/` are published, including those for unlisted entries; keep private assets
+elsewhere. Markdown and JSON sources are not published by the asset route.
+
+`public/` contains only the favicon.
+
 
 ## Legal
 

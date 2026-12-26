@@ -1,0 +1,44 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/styles/theme.scss
+//  Description:  Shared theme color variables.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+// Default dark theme.
+:root {
+	--color-sel-bg: #1e5181;
+	--color-sel-fg: #ebf7ff;
+	--color-global-bg: #171a1d;
+	--color-content-bg: #0e1120;
+	--color-content-fg: #c4d2dd;
+	--color-content-flavor: #52dcff;
+	--color-content-link: #64748b;
+	--color-content-link--hover: #7dd3fc;
+}
+
+// The light theme is available for future theme switching.
+:root.lightmode {
+	--color-sel-bg: #b9dce9;
+	--color-sel-fg: #1e3845;
+	--color-global-bg: #e8eef1;
+	--color-content-bg: #f4f7f8;
+	--color-content-fg: #2b3d48;
+	--color-content-flavor: #07a9ce;
+	--color-content-link: #4d7e9b;
+	--color-content-link--hover: #15b6e2;
+}

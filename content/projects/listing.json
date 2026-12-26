@@ -1,0 +1,182 @@
+{
+	"featured": [
+		{ "path": "games", "slug": "adventures-of-zooz" },
+		{ "path": "games", "slug": "zorlax-the-undying" }
+	],
+	"categories": [
+		{
+			"id": "games",
+			"title": "Games",
+			"sections": [
+				{
+					"id": "full-featured-games",
+					"title": "Full-featured games",
+					"description": "Full-featured games I've made or I'm currently working on.",
+					"display": "full",
+					"projects": [
+						{
+							"title": "Adventures of Zooz",
+							"slug": "adventures-of-zooz",
+							"path": "games",
+							"devlog": true,
+							"comments": true,
+							"date-updated": "2026-10-01",
+							"description": "Retro-inspired 2D puzzle game.",
+							"status": "in-dev",
+							"progress": 40,
+							"version": null,
+							"platforms": ["Windows"],
+							"engine": "Custom",
+							"releaseWindow": null,
+							"downloadUrl": null,
+							"screenshots": ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png"],
+							"animated": "anim.gif"
+						},
+						{
+							"title": "Zorlax: The Undying",
+							"slug": "zorlax-the-undying",
+							"path": "games",
+							"devlog": true,
+							"comments": true,
+							"date-updated": "2026-10-01",
+							"description": "Retro-inspired 2D platformer game.",
+							"status": "in-dev",
+							"progress": 20,
+							"version": null,
+							"platforms": ["Windows"],
+							"engine": "Custom",
+							"releaseWindow": null,
+							"downloadUrl": null,
+							"screenshots": ["1.png", "2.gif", "3.png"],
+							"animated": "anim.gif"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "more",
+			"title": "More",
+			"sections": [
+				{
+					"id": "open-source-projects",
+					"title": "Open source projects",
+					"description": "Open source libraries and tools I've published on GitHub.",
+					"display": "full",
+					"projects": [
+						{
+							"title": "mINI",
+							"slug": "mini",
+							"githubUrl": "https://github.com/metayeti/mINI",
+							"description": "Popular header-only C++ library for reading and writing INI files."
+						},
+						{
+							"title": "Lime",
+							"slug": "lime",
+							"githubUrl": "https://github.com/metayeti/Lime",
+							"description": "A data asset packer for C++ game development."
+						},
+						{
+							"title": "YABS.js",
+							"slug": "yabs-js",
+							"githubUrl": "https://github.com/metayeti/YABS.js",
+							"description": "A dumb build system for legacy JavaScript projects and task automation."
+						},
+						{
+							"title": "stint",
+							"slug": "stint",
+							"githubUrl": "https://github.com/metayeti/stint",
+							"description": "A simple console-based time tracker with text file output."
+						},
+						{
+							"title": "MIDIFileWriter.js",
+							"slug": "midifilewriter-js",
+							"githubUrl": "https://github.com/metayeti/MIDIFileWriter.js",
+							"description": "A basic MIDI file writer that runs in the browser."
+						}
+					]
+				},
+				{
+					"id": "legacy-html5-games",
+					"title": "Legacy HTML5 games",
+					"description": "These are some older web-based games based on my own HTML5 engine.",
+					"display": "vertical-stack",
+					"projects": [
+						{
+							"title": "Tronix II",
+							"slug": "tronix-ii",
+							"path": "legacy",
+							"playUrl": "https://pulzed.com/demo/tronix2/",
+							"description": "A graph-based puzzle game, greatly improved from the original.",
+							"screenshots": ["tronix-ii.jpg"]
+						},
+						{
+							"title": "Powerblocks",
+							"slug": "powerblocks",
+							"path": "legacy",
+							"playUrl": "https://pulzed.com/demo/powerblocks/",
+							"description": "Game where you arrange blocks to form a full piece.",
+							"screenshots": ["powerblocks.jpg"]
+						},
+						{
+							"title": "Sumagi",
+							"slug": "sumagi",
+							"path": "legacy",
+							"playUrl": "https://pulzed.com/demo/sumagi/",
+							"description": "Simple game where you're looking for a sum of numbers.",
+							"screenshots": ["sumagi.jpg"]
+						},
+						{
+							"title": "Tonality",
+							"slug": "tonality",
+							"path": "legacy",
+							"playUrl": "https://pulzed.com/demo/tonality/",
+							"description": "Memory game, but you're looking for matching tones instead of images.",
+							"screenshots": ["tonality.jpg"]
+						},
+						{
+							"title": "uVibes",
+							"slug": "uvibes",
+							"path": "legacy",
+							"playUrl": "https://pulzed.com/demo/uvibes11/",
+							"description": "Experimental project. A very basic melody maker.",
+							"screenshots": ["uvibes.jpg"]
+						},
+						{
+							"title": "Tronix",
+							"slug": "tronix",
+							"path": "legacy",
+							"playUrl": "https://pulzed.com/demo/tronix11/",
+							"description": "Graph-based puzzle game.",
+							"screenshots": ["tronix.jpg"]
+						},
+						{
+							"title": "Blobby",
+							"slug": "blobby",
+							"path": "legacy",
+							"playUrl": "https://pulzed.com/demo/blobby/",
+							"description": "A puzzle adventure where you guide Blobby to rescue his friends.",
+							"screenshots": ["blobby.jpg"]
+						},
+						{
+							"title": "Precision",
+							"slug": "precision",
+							"path": "legacy",
+							"playUrl": "https://pulzed.com/demo/precision/",
+							"description": "A game where you guide your mouse cursor very precisely through a maze of obstacles.",
+							"screenshots": ["precision.jpg"]
+						},
+						{
+							"title": "Aquatica",
+							"slug": "aquatica",
+							"path": "legacy",
+							"playUrl": "https://pulzed.com/demo/aquatica/",
+							"description": "A simple fish clicker game.",
+							"screenshots": ["aquatica.jpg"]
+						}
+					]
+				}
+			]
+		}
+	]
+}
