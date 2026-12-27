@@ -37,7 +37,7 @@
 - Define theme and component colors as variables in `src/styles/theme.scss`; header colors remain dark in both themes.
 - Follow the shared Prettier configuration; the Astro and Prettier VS Code extensions are recommended.
 - Keep `main.scss` for general styles and imports, `base.scss` for foundational resets, `fonts.scss` for fonts, `theme.scss` for theme variables, and `responsive.scss` for breakpoint mixins.
-- IBM Plex Sans is the site-wide content font; headings, navigation, and code retain their dedicated font variables.
+- Barlow is the site-wide content font; headings, navigation, and code retain their dedicated font variables.
 - Use Sass `@use`; import `responsive.scss` in the stylesheet that needs its mixins. Keep CSS font imports before emitted CSS rules.
 - Update this guide when project conventions or implementation details change.
 - Use comments to explain non-obvious code decisions and clarify the purpose of complex sections.

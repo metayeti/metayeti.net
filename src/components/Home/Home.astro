@@ -37,6 +37,7 @@ const projects: FeaturedProject[] = await loadFeaturedProjects();
 	<div class="page home" data-home>
 		<div class="home__yeti" aria-hidden="true"></div>
 		<section class="home__section">
+			<p class="home__eyebrow">The yeti is in</p>
 			<h2 class="home__heading">Hi!</h2>
 			<p>Ahoy there! I'm Danijel. Welcome to my humble online abode.</p>
 			<p>
@@ -48,6 +49,7 @@ const projects: FeaturedProject[] = await loadFeaturedProjects();
 		</section>
 
 		<section class="home__section">
+			<p class="home__eyebrow">Documenting brainwaves</p>
 			<h2 class="home__heading">Latest posts</h2>
 			{posts.length > 0 && (
 				<div class="home-posts">
@@ -67,6 +69,7 @@ const projects: FeaturedProject[] = await loadFeaturedProjects();
 		</section>
 
 		<section class="home__section">
+			<p class="home__eyebrow">Pixels with purpose</p>
 			<h2 class="home__heading">Latest projects</h2>
 			<div class="home-projects">
 				<div class="home-projects__stack">

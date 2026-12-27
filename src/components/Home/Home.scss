@@ -23,6 +23,7 @@
 
 .home-viewport {
 	overflow: clip;
+	padding-bottom: 3rem;
 }
 
 .home {
@@ -53,27 +54,10 @@
 	}
 
 	&__heading {
-		position: relative;
-		width: fit-content;
 		margin: 10px 0 50px;
 		font-family: var(--font-heading);
 		font-size: 2.4rem;
 		font-weight: 500;
-
-		&::before {
-			position: absolute;
-			left: -95px;
-			bottom: -67px;
-			width: 150px;
-			height: 150px;
-			background-color: var(--color-content-flavor);
-			mask: url('../../assets/images/heading.svg') center / contain no-repeat;
-			content: '';
-
-			@include responsive.below('lg') {
-				left: -110px;
-			}
-		}
 	}
 
 	p {
@@ -82,13 +66,20 @@
 		line-height: 1.7rem;
 	}
 
-	a {
-		color: var(--color-content-link);
-		font-family: var(--font-link);
-		font-size: 1.1rem;
-		letter-spacing: 0.07em;
+	p.home__eyebrow {
+		padding-bottom: 0;
+		color: var(--color-home-eyebrow);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		line-height: 1.4;
 		text-transform: uppercase;
-		text-underline-offset: 2px;
+	}
+
+	a {
+		color: var(--color-blog-accent);
+		font-family: inherit;
+		text-underline-offset: 3px;
 
 		&:hover,
 		&:focus-visible {
@@ -119,31 +110,28 @@
 
 	&__entry {
 		display: inline-block;
+		text-decoration: none;
 
 		&:hover,
 		&:focus-visible {
-			transform: translateX(2px);
-
-			.home-posts__date {
-				outline: 2px solid var(--color-content-link--hover);
+			.home-posts__title {
+				text-decoration: underline;
+				text-underline-offset: 4px;
 			}
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--color-blog-accent);
+			outline-offset: 4px;
 		}
 	}
 
 	&__date {
 		display: block;
 		width: fit-content;
-		padding: 1px 13px;
-		font-family: var(--font-button);
-		font-size: 0.9rem;
-		font-weight: 700;
+		color: var(--color-blog-muted);
+		font-size: 0.85rem;
 		line-height: 1.5;
-		transform: skewX(-10deg);
-
-		span {
-			display: inline-block;
-			transform: skewX(10deg);
-		}
 	}
 
 	&__title {
@@ -170,19 +158,7 @@
 		border: 1px solid var(--color-home-card-border);
 		border-radius: 2px;
 		background-color: var(--color-home-card-bg);
-		background-image: linear-gradient(145deg, color-mix(in srgb, var(--color-content-fg) 7%, transparent), transparent 42%, color-mix(in srgb, var(--color-content-flavor) 4%, transparent));
-		box-shadow: 0 0 10px var(--color-home-card-shadow);
 		transition: scale 80ms ease-in-out, border-color 0.2s ease;
-
-		&::before {
-			position: absolute;
-			z-index: 1;
-			inset: 0;
-			border: 8px solid color-mix(in srgb, var(--color-content-fg) 6%, transparent);
-			pointer-events: none;
-			content: '';
-			transition: border-color 0.2s ease;
-		}
 
 		&:first-child {
 			margin-left: 0;
@@ -194,11 +170,6 @@
 			z-index: 99;
 			border-color: var(--color-content-flavor);
 			scale: 1.2;
-		}
-
-		&:hover::before,
-		&:focus-visible::before {
-			border-color: color-mix(in srgb, var(--color-content-flavor) 12%, transparent);
 		}
 
 		&:focus-visible {

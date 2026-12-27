@@ -28,10 +28,10 @@ $clip-portrait: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 @keyframes about-drift {
 	0%,
 	100% {
-		transform: translateY(0) rotate(0deg);
+		transform: translateY(0) rotate(-3deg);
 	}
 	50% {
-		transform: translateY(-8px) rotate(2deg);
+		transform: translateY(-4px) rotate(3deg);
 	}
 }
 
@@ -146,7 +146,7 @@ $clip-portrait: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 	&__sys-label {
 		display: inline-block;
 		margin-bottom: 10px;
-		color: var(--color-about-accent);
+		color: var(--color-about-muted);
 		font-family: var(--font-link);
 		font-size: 0.65rem;
 		letter-spacing: 0.18em;
@@ -226,9 +226,10 @@ $clip-portrait: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 
 	&__deco {
 		position: absolute;
-		clip-path: $clip-portrait;
+		// The inner polygon cuts out the center so the hexagon stays transparent.
+		clip-path: polygon(evenodd, 50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%, 50% 0%, 50% 3%, 3% 26.5%, 3% 73.5%, 50% 97%, 97% 73.5%, 97% 26.5%, 50% 3%);
 		background: var(--color-about-accent);
-		opacity: 0.06;
+		opacity: 0.2;
 		pointer-events: none;
 		animation: about-drift 12s ease-in-out infinite;
 
