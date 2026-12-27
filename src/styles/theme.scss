@@ -52,6 +52,11 @@
 	--color-blog-code-value: #8ecbff;
 	--color-blog-code-string: #add9b3;
 	--color-blog-code-comment: #a4b2bc;
+	--color-project-tab-top: #394348;
+	--color-project-tab-bottom: #252d31;
+	--color-project-tab-active-top: #354146;
+	--color-project-tab-highlight: rgba(255, 255, 255, 0.1);
+	--color-project-tab-shadow: rgba(0, 0, 0, 0.3);
 
 	// The footer remains dark in both themes.
 	--color-footer-bg: #121416;
@@ -141,5 +146,10 @@
 	--color-blog-code-value: #155c95;
 	--color-blog-code-string: #256c36;
 	--color-blog-code-comment: #53636b;
+	--color-project-tab-top: #fff;
+	--color-project-tab-bottom: #e4edef;
+	--color-project-tab-active-top: #fff;
+	--color-project-tab-highlight: rgba(255, 255, 255, 0.9);
+	--color-project-tab-shadow: rgba(37, 61, 70, 0.16);
 	--color-footer-bg: #171a1d;
 }

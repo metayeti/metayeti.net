@@ -1,0 +1,151 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/Projects/ProjectsIndex.astro
+//  Description:  Project categories and listing.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import { loadProjectCategories } from '../../lib/projects.js';
+import ProjectCard from './ProjectCard.astro';
+import type { ProjectCategory } from './types';
+import './ProjectsIndex.scss';
+
+const categories: ProjectCategory[] = await loadProjectCategories();
+---
+
+<main class="page projects" data-projects>
+	<header class="projects__header"><h2>Projects</h2></header>
+	<nav class="projects__tabs" aria-label="Project categories" data-project-tabs>
+		{categories.map((category) => (
+			<a class="projects__tab" id={`projects-tab-${category.id}`} href={`#projects-${category.id}`} data-project-tab>
+				<span>{category.title}</span>
+			</a>
+		))}
+	</nav>
+
+	{categories.map((category) => (
+		<section class="projects__panel" id={`projects-${category.id}`} data-project-panel aria-labelledby={`projects-tab-${category.id}`}>
+			{category.sections.map((section) => (
+				<section class="projects__section" aria-labelledby={section.title ? `projects-section-${category.id}-${section.id}` : undefined}>
+					{section.title && <h3 id={`projects-section-${category.id}-${section.id}`}>{section.title}</h3>}
+					{section.description && <p class="projects__description">{section.description}</p>}
+					{section.projects.length ? (
+						<div class:list={['projects__grid', `projects__grid--${section.display}`]}>
+							{section.projects.map((project) => <ProjectCard project={project} />)}
+						</div>
+					) : <p class="projects__empty">No projects in this section yet.</p>}
+				</section>
+			))}
+		</section>
+	))}
+</main>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-projects]');
+	if (root) {
+		const tablist = root.querySelector<HTMLElement>('[data-project-tabs]');
+		const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-project-tab]')];
+		const panels = [...root.querySelectorAll<HTMLElement>('[data-project-panel]')];
+		if (!tablist || !tabs.length || tabs.length !== panels.length) throw new Error('Project categories are incomplete.');
+
+		const selectTab = (index: number) => {
+			tabs.forEach((tab, tabIndex) => {
+				const selected = tabIndex === index;
+				tab.setAttribute('aria-selected', String(selected));
+				tab.tabIndex = selected ? 0 : -1;
+				panels[tabIndex].hidden = !selected;
+			});
+		};
+		const indexFromHash = () => tabs.findIndex((tab) => tab.hash === window.location.hash);
+		tablist.setAttribute('role', 'tablist');
+		tabs.forEach((tab, index) => {
+			const panel = panels[index];
+			if (tab.hash !== `#${panel.id}`) throw new Error('Project tab does not match its panel.');
+			tab.setAttribute('role', 'tab');
+			tab.setAttribute('aria-controls', panel.id);
+			panel.setAttribute('role', 'tabpanel');
+			panel.tabIndex = 0;
+			tab.addEventListener('click', (event) => {
+				if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+				event.preventDefault();
+				selectTab(index);
+				history.replaceState(history.state, '', tab.hash);
+			});
+			tab.addEventListener('keydown', (event) => {
+				let next = index;
+				if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+				else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+				else if (event.key === 'Home') next = 0;
+				else if (event.key === 'End') next = tabs.length - 1;
+				else return;
+				event.preventDefault();
+				selectTab(next);
+				tabs[next].focus();
+				history.replaceState(history.state, '', tabs[next].hash);
+			});
+		});
+		window.addEventListener('hashchange', () => {
+			const index = indexFromHash();
+			if (index !== -1) selectTab(index);
+		});
+		const initialIndex = indexFromHash();
+		selectTab(initialIndex === -1 ? 0 : initialIndex);
+
+		for (const card of root.querySelectorAll<HTMLAnchorElement>('[data-project-card]')) {
+			const image = card.querySelector<HTMLImageElement>('img[data-preview]');
+			if (!image || !image.dataset.preview) continue;
+			const original = image.getAttribute('src');
+			const preview = image.dataset.preview;
+			if (!original) throw new Error('Project preview is missing its original image.');
+			let timer: ReturnType<typeof setTimeout> | undefined;
+			let hovered = false;
+			let focused = false;
+			let previewing = false;
+			let failed = false;
+			const update = () => {
+				clearTimeout(timer);
+				if ((hovered || focused) && !failed) {
+					timer = setTimeout(() => {
+						previewing = true;
+						image.src = preview;
+					}, 500);
+				} else if (previewing) {
+					previewing = false;
+					image.src = original;
+				}
+			};
+			card.addEventListener('pointerenter', (event) => {
+				if (event.pointerType === 'touch') return;
+				hovered = true;
+				update();
+			});
+			card.addEventListener('pointerleave', () => { hovered = false; update(); });
+			card.addEventListener('focus', () => { focused = true; update(); });
+			card.addEventListener('blur', () => { focused = false; update(); });
+			image.addEventListener('error', () => {
+				if (previewing) {
+					console.warn(`Unable to load project preview: ${preview}`);
+					failed = true;
+					update();
+				} else {
+					console.error(`Unable to load project screenshot: ${original}`);
+				}
+			});
+		}
+	}
+</script>

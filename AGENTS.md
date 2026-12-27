@@ -5,7 +5,7 @@
 - Never alter `README.md`.
 - This is the Astro reimplementation of metayeti.net. The React reference is at `D:\Projects\Websites\metayeti_reference`; use it for feature parity where appropriate, but implement changes step by step.
 - Astro pages live in `src/pages`, shared document layouts in `src/layouts`, and global Sass in `src/styles`.
-- The home and projects pages are placeholders. Do not assume the reference site's other features have already been ported.
+- The home page is a placeholder. Do not assume the reference site's other features have already been ported.
 - The About page keeps its profile, favorites, and music links in `src/components/About`; the age is refreshed in the browser so static builds do not become stale. Hexagonal panels use the current theme and remain visible without JavaScript.
 - `SiteHeader` is part of the shared layout and scrolls with the page. It contains the banner, social links, and primary navigation; the selected navigation link is derived from the current URL.
 - `SiteFooter` is shared by all pages; its version comes from `package.json` and its copyright year refreshes in the browser.
@@ -22,7 +22,8 @@
 - The blog reads `content/blog/listing.json` and the listed entries' `article.md` files at build time. `src/lib/blog.js` renders the content and generates article paths; unlisted Markdown is not published.
 - Blog Markdown is trusted author content and may contain raw HTML. It supports `--PAGE BREAK--`, `:::gallery` blocks containing Markdown images, standalone YouTube URLs, numbered code blocks, and fenced-code line ranges such as ` ```js {1,3-5} `; relative assets resolve under the corresponding `/content/blog/<slug>/` URL.
 - Blog articles, numbered pages, and raw Markdown downloads are statically generated. Index filters, gallery controls, the table of contents, and lazy Giscus comments are progressively enhanced in the browser.
-- Project page generation is not implemented yet.
+- Projects and their devlogs are loaded from `content/projects/listing.json` and each listed project's `devlog/listing.json`; project pages are generated only for listed entries. Work is intentionally empty.
+- Project category links work without JavaScript and are progressively enhanced into keyboard-accessible tabs. Project details reuse the image gallery, trusted Markdown renderer, and shared theme-aware Giscus component.
 - Existing content and the ignored `temp` directory are not generated build output; preserve them. The reference React project's SPA rewrite configuration has not been copied.
 
 ## Style
@@ -50,3 +51,4 @@
 - `npm run generate:icons`: normalize all source SVG icons for Astro.
 - `node --test tests/generateIcons.test.js`: run the focused icon normalization tests.
 - `node --test tests/blog.test.js`: run the focused blog content and route-generation tests.
+- `node --test tests/projects.test.js`: run the focused project content and route-generation tests.

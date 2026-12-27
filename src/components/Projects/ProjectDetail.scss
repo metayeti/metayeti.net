@@ -1,0 +1,220 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/Projects/ProjectDetail.scss
+//  Description:  Project detail and devlog styles.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+@use '../../styles/responsive';
+
+.project-detail {
+	padding-top: 3rem;
+	padding-bottom: 5rem;
+
+	&__back,
+	&__updated,
+	&__download {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	&__back {
+		color: var(--color-blog-accent);
+		text-underline-offset: 3px;
+	}
+
+	&__icon {
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
+	}
+
+	&__header {
+		margin-top: 2.5rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid var(--color-blog-border);
+
+		h2 {
+			margin: 0.5rem 0;
+			font-family: var(--font-heading);
+			font-size: clamp(2rem, 5vw, 3rem);
+			font-weight: 400;
+			line-height: 1.15;
+		}
+	}
+
+	&__eyebrow {
+		color: var(--color-blog-accent);
+		font-family: var(--font-code);
+		font-size: 0.8rem;
+		text-transform: uppercase;
+	}
+
+	&__updated {
+		margin-top: 0.5rem;
+		color: var(--color-blog-muted);
+		font-size: 0.85rem;
+	}
+
+	&__overview {
+		display: grid;
+		gap: 2rem;
+		margin: 2rem 0;
+
+		&--with-gallery {
+			@include responsive.size('lg') {
+				grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+				align-items: start;
+			}
+		}
+	}
+
+	&__gallery {
+		min-width: 0;
+
+		.image-gallery { margin: 0; }
+
+		.image-gallery__stage {
+			height: auto;
+			aspect-ratio: 4 / 3;
+
+			> img {
+				position: absolute;
+				inset: 0;
+			}
+		}
+	}
+
+	&__info {
+		padding-left: 1.25rem;
+		border-left: 2px solid var(--color-blog-border);
+
+		h3 {
+			margin-bottom: 0.75rem;
+			font-family: var(--font-heading);
+			font-size: 1.2rem;
+		}
+
+		dl {
+			display: grid;
+			gap: 1rem;
+		}
+
+		dt {
+			margin-bottom: 0.25rem;
+			color: var(--color-blog-muted);
+			font-size: 0.8rem;
+		}
+	}
+
+	&__description {
+		margin-bottom: 1.5rem;
+		color: var(--color-blog-muted);
+		line-height: 1.5;
+	}
+
+	&__progress {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		font-size: 0.85rem;
+	}
+
+	&__progress-track {
+		height: 2px;
+		flex: 1;
+		background: var(--color-blog-border);
+
+		span {
+			display: block;
+			height: 100%;
+			background: var(--color-blog-accent);
+		}
+	}
+
+	&__download {
+		margin-top: 1.5rem;
+		padding: 0.6rem 0.8rem;
+		border: 1px solid var(--color-blog-accent);
+		border-radius: 3px;
+		background: transparent;
+		color: var(--color-blog-accent);
+		font: inherit;
+		text-decoration: none;
+
+		&:disabled {
+			border-color: var(--color-blog-border);
+			color: var(--color-blog-muted);
+		}
+	}
+
+	&__download-note {
+		margin-top: 0.5rem;
+		color: var(--color-blog-muted);
+		font-size: 0.8rem;
+	}
+
+	&__devlog {
+		margin-top: 4rem;
+
+		> h3 {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			margin-bottom: 1.25rem;
+			font-family: var(--font-heading);
+			font-size: 1.4rem;
+		}
+	}
+
+	&__devlog-list {
+		display: grid;
+		gap: 2rem;
+	}
+
+	&__devlog-post {
+		padding: 0 0 1.5rem 1rem;
+
+		header {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 0.5rem 1rem;
+		}
+
+		h4 {
+			display: flex;
+			align-items: center;
+			gap: 0.4rem;
+			font-family: var(--font-heading);
+			font-size: 1.1rem;
+		}
+
+		time {
+			color: var(--color-blog-muted);
+			font-size: 0.85rem;
+		}
+	}
+
+	a:focus-visible,
+	button:focus-visible {
+		outline: 2px solid var(--color-blog-accent);
+		outline-offset: 3px;
+	}
+}

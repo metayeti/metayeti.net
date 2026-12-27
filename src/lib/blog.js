@@ -107,9 +107,9 @@ export function youtubeVideoId(value) {
 	return videoId && /^[\w-]{11}$/.test(videoId) ? videoId : null;
 }
 
-function resolveContentUrl(url, slug) {
+function resolveContentUrl(url, contentBase) {
 	if (/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(url)) return url;
-	const resolved = new URL(url, `https://content.invalid/content/blog/${slug}/`);
+	const resolved = new URL(url, `https://content.invalid${contentBase}`);
 	return `${resolved.pathname}${resolved.search}${resolved.hash}`;
 }
 
@@ -160,7 +160,7 @@ md.core.ruler.after('inline', 'blog_extras', (state) => {
 md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
 	const token = tokens[index];
 	const href = token.attrGet('href') ?? '';
-	token.attrSet('href', resolveContentUrl(href, env.slug));
+	token.attrSet('href', resolveContentUrl(href, env.contentBase));
 	if (/^https?:\/\//i.test(href)) {
 		token.attrSet('target', '_blank');
 		token.attrSet('rel', 'noopener noreferrer');
@@ -172,7 +172,7 @@ const renderImage = md.renderer.rules.image;
 md.renderer.rules.image = (tokens, index, options, env, renderer) => {
 	const token = tokens[index];
 	const src = token.attrGet('src');
-	if (src) token.attrSet('src', resolveContentUrl(src, env.slug));
+	if (src) token.attrSet('src', resolveContentUrl(src, env.contentBase));
 	return renderImage(tokens, index, options, env, renderer);
 };
 
@@ -232,11 +232,11 @@ function renderPage(markdown, env) {
 			if (!fence && line.trim() === ':::gallery') {
 				const end = findGalleryEnd(lines, index + 1);
 				if (end !== -1) {
-					const galleryEnv = { slug: env.slug, headings: [], headingIds: new Set(), pageIndex: env.pageIndex };
+					const galleryEnv = { contentBase: env.contentBase, headings: [], headingIds: new Set(), pageIndex: env.pageIndex };
 					const tokens = md.parse(lines.slice(index + 1, end).join('\n'), galleryEnv);
 					const images = tokens.flatMap((token) => token.children ?? [])
 						.filter((token) => token.type === 'image' && token.attrGet('src'))
-						.map((token) => ({ src: resolveContentUrl(token.attrGet('src'), env.slug), alt: token.content }));
+						.map((token) => ({ src: resolveContentUrl(token.attrGet('src'), env.contentBase), alt: token.content }));
 					if (images.length) {
 						flush();
 						blocks.push({ type: 'gallery', images });
@@ -252,8 +252,8 @@ function renderPage(markdown, env) {
 	return blocks;
 }
 
-export function renderArticle(markdown, slug) {
-	const env = { slug, headings: [], headingIds: new Set(), pageIndex: 0 };
+export function renderArticle(markdown, slug, contentBase = `/content/blog/${slug}/`) {
+	const env = { contentBase, headings: [], headingIds: new Set(), pageIndex: 0 };
 	const pages = splitArticlePages(markdown).map((page, index) => {
 		env.pageIndex = index;
 		return renderPage(page, env);

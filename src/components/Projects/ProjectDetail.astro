@@ -1,0 +1,128 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/Projects/ProjectDetail.astro
+//  Description:  Project details, screenshots, and devlogs.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import IconCalendar from '../../assets/icons/IconCalendar.svg';
+import IconChevronLeft from '../../assets/icons/IconChevronLeft.svg';
+import IconCode from '../../assets/icons/IconCode.svg';
+import IconDownload from '../../assets/icons/IconDownload.svg';
+import IconPost from '../../assets/icons/IconPost.svg';
+import { formatBlogDate } from '../../lib/blog.js';
+import { projectAssetUrl } from '../../lib/projects.js';
+import Comments from '../Comments/Comments.astro';
+import ImageGallery from '../ImageGallery/ImageGallery.astro';
+import type { Project, ProjectDevlog } from './types';
+import '../Blog/BlogPost.scss';
+import './ProjectDetail.scss';
+
+interface Props {
+	project: Project;
+	categoryId: string;
+	devlogs: ProjectDevlog[];
+}
+
+const { project, categoryId, devlogs } = Astro.props;
+const screenshots = (project.screenshots ?? []).map((filename, index) => ({
+	src: projectAssetUrl(project, filename),
+	alt: `${project.title} screenshot ${index + 1}`,
+}));
+const status = project.status === 'in-dev' ? 'In development'
+	: project.status === 'in-production' ? 'In production'
+		: project.status ?? 'Not specified';
+const inProgress = project.status === 'in-dev' || project.status === 'in-production';
+const progress = typeof project.progress === 'number' && project.progress >= 0 && project.progress <= 100
+	? project.progress : null;
+---
+
+<main class="page project-detail">
+	<a class="project-detail__back" href={`/projects#projects-${categoryId}`}>
+		<IconChevronLeft class="project-detail__icon" aria-hidden="true" focusable="false" /> Back to projects
+	</a>
+	<header class="project-detail__header">
+		<p class="project-detail__eyebrow">Project</p>
+		<h2>{project.title}</h2>
+		{project['date-updated'] && (
+			<p class="project-detail__updated">
+				<IconCalendar class="project-detail__icon" aria-hidden="true" focusable="false" />
+				Last updated <time datetime={project['date-updated']}>{formatBlogDate(project['date-updated'])}</time>
+			</p>
+		)}
+	</header>
+
+	<div class:list={['project-detail__overview', { 'project-detail__overview--with-gallery': screenshots.length > 0 }]}>
+		{screenshots.length > 0 && <div class="project-detail__gallery"><ImageGallery images={screenshots} title={project.title} /></div>}
+		<aside class="project-detail__info" aria-label="Project details">
+			<h3>Project details</h3>
+			<p class="project-detail__description">{project.description}</p>
+			<dl>
+				<div><dt>Status</dt><dd>{status}</dd></div>
+				{inProgress && (
+					<div>
+						<dt>Progress</dt>
+						<dd>
+							{progress !== null ? (
+								<div class="project-detail__progress" role="meter" aria-label={`${project.title} development progress`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}>
+									<span class="project-detail__progress-track" aria-hidden="true"><span style={`width: ${progress}%`}></span></span>
+									<span aria-hidden="true">{progress}%</span>
+								</div>
+							) : 'Not set'}
+						</dd>
+					</div>
+				)}
+				<div><dt>Version</dt><dd>{project.version ?? 'Not announced'}</dd></div>
+				{project.platforms && project.platforms.length > 0 && <div><dt>Platforms</dt><dd>{project.platforms.join(', ')}</dd></div>}
+				{project.engine && <div><dt>Engine</dt><dd>{project.engine}</dd></div>}
+				{project.releaseWindow && <div><dt>Release window</dt><dd>{project.releaseWindow}</dd></div>}
+			</dl>
+			{project.downloadUrl ? (
+				<a class="project-detail__download" href={project.downloadUrl}><IconDownload class="project-detail__icon" aria-hidden="true" focusable="false" /> Download</a>
+			) : (
+				<>
+					<button class="project-detail__download" type="button" disabled><IconDownload class="project-detail__icon" aria-hidden="true" focusable="false" /> Download</button>
+					<p class="project-detail__download-note">No build available yet.</p>
+				</>
+			)}
+		</aside>
+	</div>
+
+	{project.devlog && (
+		<section class="project-detail__devlog" aria-labelledby="project-devlog-title">
+			<h3 id="project-devlog-title"><IconCode class="project-detail__icon" aria-hidden="true" focusable="false" /> Devlog</h3>
+			<div class="project-detail__devlog-list">
+				{devlogs.map((post) => (
+					<article class="project-detail__devlog-post">
+						<header>
+							<h4><IconPost class="project-detail__icon" aria-hidden="true" focusable="false" /> {post.title}</h4>
+							<time datetime={post['date-published']}>{formatBlogDate(post['date-published'])}</time>
+						</header>
+						{post.blocks.map((block) => block.type === 'gallery' ? (
+							<ImageGallery images={block.images} title={post.title} />
+						) : (
+							<div class="blog-article project-detail__devlog-body" set:html={block.html} />
+						))}
+					</article>
+				))}
+			</div>
+		</section>
+	)}
+
+	{project.comments && <Comments repo="metayeti/project-comments" repoId="R_kgDOU16myQ" categoryId="DIC_kwDOU16myc4DGxFc" />}
+</main>

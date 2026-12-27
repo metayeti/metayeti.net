@@ -1,0 +1,36 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/pages/projects/[...path].astro
+//  Description:  Statically generated project pages.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectDetail from '../../components/Projects/ProjectDetail.astro';
+import { createProjectPaths, loadProjectCategories } from '../../lib/projects.js';
+
+export async function getStaticPaths() {
+	return createProjectPaths(await loadProjectCategories());
+}
+
+const { project, categoryId, devlogs } = Astro.props;
+---
+
+<BaseLayout title={`${project.title} | metayeti.net`}>
+	<ProjectDetail project={project} categoryId={categoryId} devlogs={devlogs} />
+</BaseLayout>

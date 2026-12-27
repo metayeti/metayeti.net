@@ -10,7 +10,7 @@
 //  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 //
 //  File:         src/pages/projects.astro
-//  Description:  Placeholder for the projects page.
+//  Description:  Projects index page.
 //
 //  Author:       Danijel Durakovic <metayetidev@gmail.com>
 //
@@ -21,10 +21,9 @@
 //
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectsIndex from '../components/Projects/ProjectsIndex.astro';
 ---
 
-<BaseLayout>
-	<main class="page">
-		<h2>Projects</h2>
-	</main>
+<BaseLayout title="Projects | metayeti.net">
+	<ProjectsIndex />
 </BaseLayout>

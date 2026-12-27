@@ -5,6 +5,11 @@
 	],
 	"categories": [
 		{
+			"id": "work",
+			"title": "Work",
+			"sections": []
+		},
+		{
 			"id": "games",
 			"title": "Games",
 			"sections": [

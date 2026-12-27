@@ -1,0 +1,66 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/Projects/ProjectCard.astro
+//  Description:  Project listing card.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import IconChevronRight from '../../assets/icons/IconChevronRight.svg';
+import IconGitHub from '../../assets/icons/IconGitHub.svg';
+import IconPlay from '../../assets/icons/IconPlay.svg';
+import { projectAssetUrl, projectPath } from '../../lib/projects.js';
+import type { Project } from './types';
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+const externalUrl = project.githubUrl || project.playUrl;
+const href = externalUrl || `/projects/${projectPath(project)}`;
+const screenshot = project.screenshots?.[0];
+const preview = screenshot && project.animated ? projectAssetUrl(project, project.animated) : undefined;
+const progress = typeof project.progress === 'number' && Number.isFinite(project.progress)
+	? Math.min(100, Math.max(0, project.progress)) : null;
+---
+
+<article class:list={['project-card', { 'project-card--has-image': screenshot }]}>
+	<a class="project-card__link" href={href} target={externalUrl ? '_blank' : undefined} rel={externalUrl ? 'noopener noreferrer' : undefined} data-project-card>
+		{project.status && <span class="project-card__status">{project.status === 'in-dev' ? 'In development' : project.status}</span>}
+		{screenshot && (
+			<div class="project-card__image">
+				<img src={projectAssetUrl(project, screenshot)} data-preview={preview} alt={`${project.title} screenshot`} loading="lazy" />
+			</div>
+		)}
+		<div class="project-card__body">
+			<h4>{project.title}</h4>
+			<p>{project.description}</p>
+			{progress !== null && (
+				<div class="project-card__progress" role="meter" aria-label={`${project.title} development progress`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}>
+					<span aria-hidden="true">Progress</span>
+					<span class="project-card__progress-track" aria-hidden="true"><span style={`width: ${progress}%`}></span></span>
+					<span aria-hidden="true">{progress}%</span>
+				</div>
+			)}
+			<span class="project-card__action">
+				{project.githubUrl ? 'GitHub' : project.playUrl ? 'Play' : 'More'}
+				{project.githubUrl ? <IconGitHub aria-hidden="true" focusable="false" /> : project.playUrl ? <IconPlay aria-hidden="true" focusable="false" /> : <IconChevronRight aria-hidden="true" focusable="false" />}
+			</span>
+		</div>
+	</a>
+</article>
