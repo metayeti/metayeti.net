@@ -29,13 +29,64 @@
 	--color-content-flavor: #52dcff;
 	--color-content-link: #64748b;
 	--color-content-link--hover: #7dd3fc;
+
+	// The header and switch remain dark in both themes.
+	--color-header-banner-left: #292130;
+	--color-header-banner-right: #b9e6fb;
+	--color-header-banner-title: #fff;
+	--color-header-banner-title-accent: #91a8c0;
+	--color-header-banner-scanline: rgba(0, 0, 0, 0.1);
+	--color-header-social-bg: #16191d;
+	--color-header-social-bg-hover: #0a0c0e;
+	--color-header-social-fg: #758794;
+	--color-header-social-fg-hover: #e5ebf7;
+	--color-header-social-outline: rgba(255, 255, 255, 0.07);
+	--color-header-social-tooltip-bg: rgba(0, 0, 0, 0.8);
+	--color-header-social-tooltip-fg: #fff;
+	--color-header-nav-top: #30373d;
+	--color-header-nav-bottom: #1b2024;
+	--color-header-nav-edge: rgba(255, 255, 255, 0.06);
+	--color-header-nav-border: #101417;
+	--color-header-nav-shadow: rgba(0, 0, 0, 0.3);
+	--color-header-nav-text: #aeb8bf;
+	--color-header-nav-text-active: #e7f2f5;
+	--color-header-button-border: #151a1d;
+	--color-header-button-top: #394248;
+	--color-header-button-bottom: #252c30;
+	--color-header-button-hover-top: #465159;
+	--color-header-button-hover-bottom: #2d363b;
+	--color-header-button-pressed-top: #1c2327;
+	--color-header-button-pressed-bottom: #30393e;
+	--color-header-button-highlight: rgba(255, 255, 255, 0.1);
+	--color-header-button-lowlight: rgba(0, 0, 0, 0.25);
+	--color-header-button-shadow: rgba(0, 0, 0, 0.4);
+	--color-header-nav-indicator: #4a555b;
+	--color-header-nav-indicator-active: #8ad2dc;
+	--color-header-nav-indicator-glow: rgba(138, 210, 220, 0.55);
+	--color-header-focus: #a7e8f0;
+	--color-switch-rim: #0c0f11;
+	--color-switch-rim-top: #555e62;
+	--color-switch-rim-bottom: #171c20;
+	--color-switch-rim-highlight: rgba(255, 255, 255, 0.2);
+	--color-switch-shadow: rgba(0, 0, 0, 0.55);
+	--color-switch-socket-center: #20282b;
+	--color-switch-socket-edge: #080b0c;
+	--color-switch-face-edge: #111719;
+	--color-switch-face-top: #535f63;
+	--color-switch-face-bottom: #242d30;
+	--color-switch-face-highlight: rgba(255, 255, 255, 0.25);
+	--color-switch-face-shadow: rgba(0, 0, 0, 0.5);
+	--color-switch-mark: #9daaa9;
+	--color-switch-mark-active: #bceff1;
+	--color-switch-mark-glow: rgba(138, 210, 220, 0.6);
+	--color-switch-divider: rgba(0, 0, 0, 0.35);
 }
 
-// The light theme is available for future theme switching.
+// Light theme.
 :root.lightmode {
 	--color-sel-bg: #b9dce9;
 	--color-sel-fg: #1e3845;
-	--color-global-bg: #e8eef1;
+	--color-global-bg: #fff;
 	--color-content-bg: #f4f7f8;
 	--color-content-fg: #2b3d48;
 	--color-content-flavor: #07a9ce;

@@ -1,0 +1,135 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/SiteHeader/SiteHeaderSocial.scss
+//  Description:  Site header social link styles.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+@use '../../styles/responsive';
+
+.site-header-social {
+	height: 32px;
+	background-color: var(--color-header-social-bg);
+
+	&__links {
+		display: flex;
+		justify-content: end;
+		align-items: center;
+		gap: 1px;
+		width: 1024px;
+		max-width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+		height: 100%;
+		margin: 0 auto;
+
+		@media (width < 1060px) {
+			width: auto;
+			padding: 0 10px;
+		}
+
+		@include responsive.size('sm') {
+			gap: 2px;
+		}
+	}
+
+	&__vent {
+		display: flex;
+		flex-shrink: 0;
+		gap: 5px;
+		margin-right: 12px;
+		transform: translateY(1px);
+	}
+
+	&__vent-slot {
+		width: 4px;
+		height: 16px;
+		border-radius: 1px;
+		background: var(--color-header-social-bg-hover);
+		box-shadow:
+			inset 1px 1px 2px var(--color-header-button-shadow),
+			1px 1px var(--color-header-button-highlight);
+		transform: skewX(-20deg);
+	}
+
+	&__link {
+		position: relative;
+		z-index: 999;
+		height: 100%;
+		aspect-ratio: 1 / 1;
+		padding: 5.5px;
+		border-radius: 7px;
+		color: var(--color-header-social-fg);
+
+		&:hover {
+			scale: 1.2;
+			outline: 1px solid var(--color-header-social-outline);
+			color: var(--color-header-social-fg-hover);
+			background-color: var(--color-header-social-bg-hover);
+			transition: scale 0.1s ease;
+		}
+	}
+
+	&__icon {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	&__tooltip {
+		position: absolute;
+		top: -36px;
+		left: 50%;
+		height: 28px;
+		padding: 0 12px;
+		border-radius: 5px;
+		background-color: var(--color-header-social-tooltip-bg);
+		color: var(--color-header-social-tooltip-fg);
+		font-family: var(--font-base);
+		font-size: 11px;
+		font-weight: 600;
+		line-height: 28px;
+		white-space: nowrap;
+		visibility: hidden;
+		transform: translate(-50%, 0);
+
+		&::after {
+			position: absolute;
+			bottom: -9px;
+			left: 50%;
+			border-width: 5px;
+			border-style: solid;
+			border-color: var(--color-header-social-tooltip-bg) transparent transparent transparent;
+			content: '';
+			transform: translateX(-50%);
+		}
+
+		@media (width < 1130px) {
+			&--last {
+				left: 100%;
+				transform: translate(-100%, 0);
+			}
+
+			&--last::after {
+				left: 80%;
+			}
+		}
+	}
+
+	&__link:is(:hover, :focus) &__tooltip {
+		visibility: visible;
+	}
+}
+

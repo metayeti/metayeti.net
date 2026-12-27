@@ -1,0 +1,67 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/SiteHeader/SiteHeaderSocial.astro
+//  Description:  Site header social links.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import IconGitHub from '../../assets/icons/IconGitHub.svg';
+import IconSteam from '../../assets/icons/IconSteam.svg';
+import IconYouTube from '../../assets/icons/IconYouTube.svg';
+import './SiteHeaderSocial.scss';
+---
+
+<nav class="site-header-social" aria-label="Social links">
+	<div class="site-header-social__links">
+		<div class="site-header-social__vent" aria-hidden="true">
+			<span class="site-header-social__vent-slot"></span>
+			<span class="site-header-social__vent-slot"></span>
+			<span class="site-header-social__vent-slot"></span>
+		</div>
+		<a
+			href="https://steamcommunity.com/profiles/76561198783415213"
+			class="site-header-social__link"
+			aria-label="Steam"
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<IconSteam class="site-header-social__icon" aria-hidden="true" focusable="false" />
+			<span class="site-header-social__tooltip" aria-hidden="true">Steam</span>
+		</a>
+		<a
+			href="https://github.com/metayeti"
+			class="site-header-social__link"
+			aria-label="GitHub"
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<IconGitHub class="site-header-social__icon" aria-hidden="true" focusable="false" />
+			<span class="site-header-social__tooltip" aria-hidden="true">GitHub</span>
+		</a>
+		<a
+			href="https://www.youtube.com/@metayetidev"
+			class="site-header-social__link"
+			aria-label="YouTube"
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<IconYouTube class="site-header-social__icon" aria-hidden="true" focusable="false" />
+			<span class="site-header-social__tooltip site-header-social__tooltip--last" aria-hidden="true">YouTube</span>
+		</a>
+	</div>
+</nav>

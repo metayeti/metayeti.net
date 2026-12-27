@@ -24,7 +24,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
-	<main>
-		<h1>metayeti.net</h1>
+	<main class="page">
+		<h2>Welcome</h2>
+		<!-- 100 <br> elements -->
+		{Array.from({ length: 100 }).map(() => <br />)}
 	</main>
 </BaseLayout>

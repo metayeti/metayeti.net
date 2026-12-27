@@ -1,0 +1,46 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/SiteHeader/ThemeSwitch.astro
+//  Description:  Circular rocker switch for the site theme.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import './ThemeSwitch.scss';
+---
+
+<button
+	class="theme-switch"
+	type="button"
+	role="switch"
+	aria-label="Light mode"
+	aria-checked="false"
+	title="Light mode"
+	disabled
+>
+	<span class="theme-switch__socket" aria-hidden="true">
+		<span class="theme-switch__face">
+			<span class="theme-switch__mark theme-switch__mark--off"></span>
+			<span class="theme-switch__divider"></span>
+			<span class="theme-switch__mark theme-switch__mark--on"></span>
+		</span>
+	</span>
+</button>
+
+<script>
+	import './ThemeSwitch.js';
+</script>

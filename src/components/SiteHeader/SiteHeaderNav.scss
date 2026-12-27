@@ -1,0 +1,165 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/SiteHeader/SiteHeaderNav.scss
+//  Description:  Primary navigation styles.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+@use '../../styles/responsive';
+
+@mixin led {
+	width: 8px;
+	height: 8px;
+	border: 1px solid var(--color-switch-rim);
+	border-radius: 50%;
+	background-color: var(--color-header-nav-indicator);
+	box-shadow: inset 0 1px 2px var(--color-switch-shadow);
+}
+
+@mixin led-on {
+	background-color: var(--color-header-nav-indicator-active);
+	box-shadow:
+		inset 0 1px 1px var(--color-switch-rim-highlight),
+		0 0 6px var(--color-header-nav-indicator-glow);
+}
+
+.site-header-nav {
+	border-bottom: 2px solid var(--color-header-nav-border);
+	background: linear-gradient(var(--color-header-nav-top), var(--color-header-nav-bottom));
+	box-shadow:
+		inset 0 1px var(--color-header-nav-edge),
+		0 3px 8px var(--color-header-nav-shadow);
+
+	&__inner {
+		display: flex;
+		align-items: stretch;
+		width: 1024px;
+		max-width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+		min-height: 60px;
+		margin: 0 auto;
+
+		@media (width < 1060px) {
+			padding-left: 7px;
+		}
+	}
+
+	&__links {
+		display: flex;
+		flex: 1;
+		min-width: 0;
+		list-style: none;
+	}
+
+	&__item {
+		display: flex;
+		flex: 1;
+		max-width: 115px;
+		min-width: 0;
+		padding: 5px 0 6px;
+	}
+
+	&__link {
+		position: relative;
+		display: flex;
+		flex: 1;
+		min-width: 0;
+		align-items: center;
+		justify-content: center;
+		padding: 0 3px 8px;
+		border: 1px solid var(--color-header-button-border);
+		border-radius: 3px;
+		background: linear-gradient(var(--color-header-button-top), var(--color-header-button-bottom));
+		box-shadow:
+			inset 0 1px var(--color-header-button-highlight),
+			inset 0 -1px var(--color-header-button-lowlight),
+			0 2px 2px var(--color-header-button-shadow);
+		color: var(--color-header-nav-text);
+		font-family: var(--font-navigation);
+		font-size: clamp(0.65rem, 2.7vw, 0.84rem);
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-decoration: none;
+		text-transform: uppercase;
+		transition: color 130ms ease, box-shadow 130ms ease, transform 130ms ease;
+
+		&::after {
+			@include led;
+
+			position: absolute;
+			bottom: 10px;
+			content: '';
+		}
+
+		&:hover {
+			color: var(--color-header-nav-text-active);
+			background: linear-gradient(var(--color-header-button-hover-top), var(--color-header-button-hover-bottom));
+		}
+
+		&--active,
+		&--active:hover,
+		&:active {
+			color: var(--color-header-nav-text-active);
+			background: linear-gradient(var(--color-header-button-pressed-top), var(--color-header-button-pressed-bottom));
+			box-shadow:
+				inset 0 2px var(--color-header-button-shadow),
+				inset 0 -1px var(--color-header-button-highlight);
+			transform: translateY(1px);
+			transition: none;
+		}
+
+		&--active::after {
+			@include led-on;
+		}
+
+		&:focus-visible {
+			z-index: 1;
+			outline: 2px solid var(--color-header-focus);
+			outline-offset: -3px;
+		}
+
+		@include responsive.size('sm') {
+			justify-content: flex-start;
+			padding: 0 8px 0 26px;
+			font-size: 0.9rem;
+
+			&::after {
+				bottom: auto;
+				left: 8px;
+			}
+		}
+	}
+
+	&__theme {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		gap: 8px;
+		padding: 4px 8px;
+	}
+
+	&__led {
+		@include led;
+
+		flex-shrink: 0;
+
+		:root.lightmode & {
+			@include led-on;
+		}
+	}
+}
+

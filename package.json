@@ -9,14 +9,17 @@
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
-		"preview": "astro preview"
+		"preview": "astro preview",
+		"generate:icons": "node util/generateIcons.js"
 	},
 	"dependencies": {
-		"astro": "^7.5.3"
+		"astro": "^7.5.3",
+		"is-mobile": "^5.0.0"
 	},
 	"devDependencies": {
 		"prettier": "^3.10.3",
 		"prettier-plugin-astro": "^1.1.2",
-		"sass": "^2.3.0"
+		"sass": "^2.3.0",
+		"svgo": "^4.1.0"
 	}
 }

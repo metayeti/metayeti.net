@@ -1,0 +1,136 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/SiteHeader/ThemeSwitch.scss
+//  Description:  Circular rocker switch styles.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+.theme-switch {
+	display: grid;
+	place-items: center;
+	width: 58px;
+	height: 48px;
+	padding: 3px;
+	border: 1px solid var(--color-switch-rim);
+	border-radius: 50%;
+	background: linear-gradient(var(--color-switch-rim-top), var(--color-switch-rim-bottom));
+	box-shadow:
+		inset 0 1px 1px var(--color-switch-rim-highlight),
+		inset 0 -1px 1px var(--color-switch-shadow),
+		0 2px 4px var(--color-switch-shadow);
+	cursor: pointer;
+	touch-action: manipulation;
+
+	&:focus-visible {
+		outline: 2px solid var(--color-header-focus);
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		cursor: default;
+	}
+
+	&__socket {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+		background: radial-gradient(var(--color-switch-socket-center), var(--color-switch-socket-edge));
+		box-shadow: inset 0 2px 4px var(--color-switch-shadow);
+		perspective: 70px;
+	}
+
+	&__face {
+		display: flex;
+		align-items: center;
+		justify-content: space-evenly;
+		width: 90%;
+		height: 90%;
+		border: 1px solid var(--color-switch-face-edge);
+		border-radius: 50%;
+		background:
+			linear-gradient(to bottom, var(--color-switch-face-highlight), transparent 48%),
+			linear-gradient(to right, var(--color-switch-face-top), var(--color-switch-face-bottom));
+		box-shadow:
+			-3px 1px 3px var(--color-switch-face-shadow),
+			inset -1px 1px 2px var(--color-switch-face-highlight),
+			inset 2px -2px 3px var(--color-switch-face-shadow);
+		transform: rotateY(25deg);
+		transition: transform 130ms ease, box-shadow 130ms ease;
+	}
+
+	&__mark {
+		display: block;
+		color: var(--color-switch-mark);
+		transition: color 130ms ease, transform 130ms ease, box-shadow 130ms ease;
+
+		&--off {
+			width: 7px;
+			height: 7px;
+			border: 1px solid currentColor;
+			border-radius: 50%;
+			color: var(--color-switch-mark-active);
+			box-shadow: 0 0 5px var(--color-switch-mark-glow);
+			transform: translateX(1px) scale(0.9);
+		}
+
+		&--on {
+			width: 2px;
+			height: 8px;
+			border-radius: 1px;
+			background-color: currentColor;
+			transform: translateX(-2px) scale(1.1);
+		}
+	}
+
+	&__divider {
+		width: 1px;
+		height: 18px;
+		background-color: var(--color-switch-divider);
+		transform: translateX(-2px);
+		transition: transform 130ms ease;
+	}
+
+	&[aria-checked='true'] &__face {
+		background:
+			linear-gradient(to bottom, var(--color-switch-face-highlight), transparent 48%),
+			linear-gradient(to right, var(--color-switch-face-bottom), var(--color-switch-face-top));
+		box-shadow:
+			3px 1px 3px var(--color-switch-face-shadow),
+			inset 1px 1px 2px var(--color-switch-face-highlight),
+			inset -2px -2px 3px var(--color-switch-face-shadow);
+		transform: rotateY(-25deg);
+	}
+
+	&[aria-checked='true'] &__mark--off {
+		color: var(--color-switch-mark);
+		box-shadow: none;
+		transform: translateX(2px) scale(1.1);
+	}
+
+	&[aria-checked='true'] &__divider {
+		transform: none;
+	}
+
+	&[aria-checked='true'] &__mark--on {
+		color: var(--color-switch-mark-active);
+		box-shadow: 0 0 5px var(--color-switch-mark-glow);
+		transform: translateX(-1px) scale(0.9);
+	}
+}
+

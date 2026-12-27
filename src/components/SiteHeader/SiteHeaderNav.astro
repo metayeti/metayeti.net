@@ -1,0 +1,79 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/SiteHeader/SiteHeaderNav.astro
+//  Description:  Primary navigation and theme control.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import ThemeSwitch from './ThemeSwitch.astro';
+import './SiteHeaderNav.scss';
+
+const links = [
+	{ href: '/', label: 'Home' },
+	{ href: '/projects', label: 'Projects' },
+	{ href: '/blog', label: 'Blog' },
+	{ href: '/about', label: 'About' },
+];
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCurrent = (href) => pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+---
+
+<nav class="site-header-nav" aria-label="Primary navigation">
+	<div class="site-header-nav__inner">
+		<ul class="site-header-nav__links">
+			{
+				links.map(({ href, label }) => (
+					<li class="site-header-nav__item">
+						<a
+							href={href}
+							class:list={['site-header-nav__link', { 'site-header-nav__link--active': isCurrent(href) }]}
+							aria-current={isCurrent(href) ? 'page' : undefined}
+						>
+							<span class="site-header-nav__link-label">{label}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<div class="site-header-nav__theme">
+			<span class="site-header-nav__led" aria-hidden="true"></span>
+			<ThemeSwitch />
+		</div>
+	</div>
+</nav>
+
+<script>
+	const links = document.querySelectorAll<HTMLAnchorElement>('.site-header-nav__link');
+
+	links.forEach((link) => {
+		link.addEventListener('click', (event) => {
+			if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+				return;
+			}
+
+			links.forEach((item) => item.classList.toggle('site-header-nav__link--active', item === link));
+		});
+	});
+
+	window.addEventListener('pageshow', () => {
+		links.forEach((link) => {
+			link.classList.toggle('site-header-nav__link--active', link.getAttribute('aria-current') === 'page');
+		});
+	});
+</script>
