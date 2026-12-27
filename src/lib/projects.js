@@ -44,7 +44,7 @@ function isExternalUrl(value) {
 	}
 }
 
-export async function loadProjectCategories() {
+async function loadProjectListing() {
 	const listing = JSON.parse(await readFile(path.join(projectsDirectory, 'listing.json'), 'utf8'));
 	if (!Array.isArray(listing.categories)) throw new Error('Project listing must contain a categories array.');
 	const categoryIds = new Set();
@@ -92,7 +92,35 @@ export async function loadProjectCategories() {
 			}
 		}
 	}
-	return listing.categories;
+	return listing;
+}
+
+export async function loadProjectCategories() {
+	return (await loadProjectListing()).categories;
+}
+
+export function selectFeaturedProjects(listing) {
+	if (!Array.isArray(listing.featured)) throw new Error('Project listing must contain a featured array.');
+	const projects = listing.categories.flatMap((category) => category.sections.flatMap((section) => section.projects));
+	const selected = new Set();
+	const featured = listing.featured.map((reference) => {
+		if (!reference || typeof reference.slug !== 'string' || !slugPattern.test(reference.slug) ||
+			(reference.path !== undefined && (typeof reference.path !== 'string' ||
+				!reference.path.split('/').every((part) => slugPattern.test(part))))) {
+			throw new Error(`Invalid featured project: ${JSON.stringify(reference)}`);
+		}
+		const key = projectPath(reference);
+		if (selected.has(key)) throw new Error(`Duplicate featured project: ${key}`);
+		selected.add(key);
+		const project = projects.find((item) => projectPath(item) === key);
+		if (!project) throw new Error(`Featured project not found: ${key}`);
+		return project;
+	});
+	return featured.filter((project) => project.screenshots?.[0]).slice(0, 6);
+}
+
+export async function loadFeaturedProjects() {
+	return selectFeaturedProjects(await loadProjectListing());
 }
 
 export async function loadProjectDevlogs(project) {

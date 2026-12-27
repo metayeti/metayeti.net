@@ -5,7 +5,8 @@
 - Never alter `README.md`.
 - This is the Astro reimplementation of metayeti.net. The React reference is at `D:\Projects\Websites\metayeti_reference`; use it for feature parity where appropriate, but implement changes step by step.
 - Astro pages live in `src/pages`, shared document layouts in `src/layouts`, and global Sass in `src/styles`.
-- The home page is a placeholder. Do not assume the reference site's other features have already been ported.
+- Shared main content starts below the header with `calc(10vh + 10px)` top padding, matching the reference's viewport-height-based spacing.
+- The home page shows the first three listed blog posts and up to six featured projects from the project listing. Featured projects share the project index's animated screenshot preview behavior.
 - The About page keeps its profile, favorites, and music links in `src/components/About`; the age is refreshed in the browser so static builds do not become stale. Hexagonal panels use the current theme and remain visible without JavaScript.
 - `SiteHeader` is part of the shared layout and scrolls with the page. It contains the banner, social links, and primary navigation; the selected navigation link is derived from the current URL.
 - `SiteFooter` is shared by all pages; its version comes from `package.json` and its copyright year refreshes in the browser.

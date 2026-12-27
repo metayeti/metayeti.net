@@ -24,7 +24,7 @@ import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
 import path from 'node:path';
 import { renderArticle } from '../src/lib/blog.js';
-import { createProjectPaths, loadProjectCategories, projectAssetUrl, projectPath } from '../src/lib/projects.js';
+import { createProjectPaths, loadFeaturedProjects, loadProjectCategories, projectAssetUrl, projectPath, selectFeaturedProjects } from '../src/lib/projects.js';
 
 test('project categories preserve listed content and reference assets', async () => {
 	const categories = await loadProjectCategories();
@@ -60,4 +60,23 @@ test('project devlog Markdown resolves its own relative assets', () => {
 	assert.match(article.pages[0][0].html, /src="\/content\/projects\/games\/demo\/devlog\/images\/example\.png"/);
 	assert.match(article.pages[0][0].html, /href="\/content\/projects\/games\/demo\/devlog\/notes\.html"/);
 	assert.equal(article.pages[0][1].images[0].src, '/content/projects/games/demo/devlog/images/gallery.png');
+});
+
+test('featured projects follow listing order and require valid references', async () => {
+	const featured = await loadFeaturedProjects();
+	assert.deepEqual(featured.map(projectPath), ['games/adventures-of-zooz', 'games/zorlax-the-undying']);
+
+	const projects = Array.from({ length: 8 }, (_, index) => ({
+		slug: `project-${index}`,
+		screenshots: index === 1 ? [] : ['image.png'],
+	}));
+	const listing = {
+		categories: [{ sections: [{ projects }] }],
+		featured: projects.map(({ slug }) => ({ slug })),
+	};
+	assert.deepEqual(selectFeaturedProjects(listing).map(projectPath),
+		['project-0', 'project-2', 'project-3', 'project-4', 'project-5', 'project-6']);
+	assert.throws(() => selectFeaturedProjects({ ...listing, featured: [{ slug: 'missing' }] }), /Featured project not found/);
+	assert.throws(() => selectFeaturedProjects({ ...listing, featured: [{ slug: 'project-0' }, { slug: 'project-0' }] }), /Duplicate featured project/);
+	assert.throws(() => selectFeaturedProjects({ ...listing, featured: [{ slug: '../invalid' }] }), /Invalid featured project/);
 });

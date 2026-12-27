@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  metayeti.net
+
+  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  Copyright (c) 2027-present metayeti.net
+  All rights reserved.
+
+  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  File:         src/assets/images/heading.svg
+  Description:  Decorative home page heading ornament.
+
+  Author:       Danijel Durakovic <metayetidev@gmail.com>
+
+  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  NOTE:         -
+  TODO:         -
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+	<g fill="none" stroke="black" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+		<circle cx="21.01989" cy="86.8713" r="6.634"/>
+		<circle cx="111.383" cy="136.3127" r="6.634"/>
+		<circle cx="81.3551" cy="86.8713" r="6.634"/>
+		<circle cx="171.718" cy="136.3127" r="6.634"/>
+		<path d="M27.6536 86.8715h47.067M85.615 93.5055l21.788 36.173M118.0166 136.3125h47.067"/>
+	</g>
+</svg>
