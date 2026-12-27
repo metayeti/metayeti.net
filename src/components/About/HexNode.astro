@@ -1,0 +1,35 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/About/HexNode.astro
+//  Description:  Hexagonal panel for the about page.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+interface Props {
+	size: 'lg' | 'md' | 'sm' | 'photo';
+	glow?: boolean;
+}
+
+const { size, glow = false } = Astro.props;
+---
+
+<div class:list={['about-node', `about-node--${size}`, { 'about-node--glow': glow }]}>
+	<div class="about-node__border">
+		<div class="about-node__inner"><slot /></div>
+	</div>
+</div>

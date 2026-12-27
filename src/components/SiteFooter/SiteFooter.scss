@@ -1,0 +1,113 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/SiteFooter/SiteFooter.scss
+//  Description:  Site footer styles.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+@use '../../styles/responsive';
+
+@keyframes site-footer-icon-bounce {
+	0%,
+	100% {
+		transform: translateX(-1px);
+	}
+	50% {
+		transform: translateX(1px);
+	}
+}
+
+.site-footer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	min-height: 300px;
+	margin-top: auto;
+	padding: 28px 0 42px;
+	background-color: var(--color-footer-bg);
+	color: var(--color-footer-fg);
+	font-family: var(--font-base);
+	font-size: 0.8em;
+
+	&__main {
+		display: flex;
+		width: min(1024px, calc(100% - 40px));
+		flex-direction: column;
+		align-items: center;
+		gap: 5px;
+		margin: 0 auto;
+		text-align: center;
+
+		@include responsive.size('xl') {
+			align-items: flex-end;
+			text-align: right;
+		}
+	}
+
+	&__powered,
+	&__astro-link {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	&__astro-link {
+		gap: 5px;
+		margin-left: 5px;
+		color: var(--color-footer-accent);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+			text-underline-offset: 4px;
+
+			.site-footer__astro-icon {
+				animation: site-footer-icon-bounce 0.7s ease-in-out infinite;
+			}
+		}
+	}
+
+	&__astro-icon {
+		width: 22px;
+		height: 22px;
+		padding: 1px;
+		border-radius: 2px;
+		background-color: var(--color-footer-icon-bg);
+		object-fit: contain;
+	}
+
+	&__email {
+		color: inherit;
+		text-underline-offset: 3px;
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--color-footer-accent);
+		outline-offset: 3px;
+	}
+
+	&__version {
+		position: absolute;
+		right: 16px;
+		bottom: 16px;
+		color: var(--color-footer-fg);
+		font-family: var(--font-heading);
+		font-size: 0.6rem;
+		font-weight: 600;
+		opacity: 0.7;
+	}
+}

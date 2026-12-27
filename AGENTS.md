@@ -5,8 +5,10 @@
 - Never alter `README.md`.
 - This is the Astro reimplementation of metayeti.net. The React reference is at `D:\Projects\Websites\metayeti_reference`; use it for feature parity where appropriate, but implement changes step by step.
 - Astro pages live in `src/pages`, shared document layouts in `src/layouts`, and global Sass in `src/styles`.
-- The home, projects, blog, and about pages are placeholders. Do not assume the reference site's features have already been ported.
+- The home, projects, and blog pages are placeholders. Do not assume the reference site's features have already been ported.
+- The About page keeps its profile, favorites, and music links in `src/components/About`; the age is refreshed in the browser so static builds do not become stale. Hexagonal panels use the current theme and remain visible without JavaScript.
 - `SiteHeader` is part of the shared layout and scrolls with the page. It contains the banner, social links, and primary navigation; the selected navigation link is derived from the current URL.
+- `SiteFooter` is shared by all pages; its version comes from `package.json` and its copyright year refreshes in the browser.
 - Primary navigation visually selects a clicked link while its page loads and restores the URL-derived selection when a page is shown from the browser cache; `aria-current` continues to describe the actual page.
 - Theme selection uses the `lightmode` class on `html` and the reference site's `site-theme` localStorage values (`lightmode` and `default`). Apply the stored theme before painting and keep the switch state accessible.
 - Theme switch sound effects play on desktop only. Device detection uses `is-mobile` with tablet and iPad feature detection enabled, not viewport size.

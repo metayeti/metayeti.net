@@ -1,0 +1,233 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/About/About.astro
+//  Description:  About page profile and interests.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import { getAge, goodMusic, goodGameMusic } from './AboutData.js';
+import HexNode from './HexNode.astro';
+import './About.scss';
+---
+
+<main class="page about">
+	<div class="about__scanlines" aria-hidden="true"></div>
+	<div class="about__spine" aria-hidden="true"></div>
+	<div class="about__deco about__deco--1" aria-hidden="true"></div>
+	<div class="about__deco about__deco--2" aria-hidden="true"></div>
+	<div class="about__deco about__deco--3" aria-hidden="true"></div>
+	<div class="about__deco about__deco--4" aria-hidden="true"></div>
+	<div class="about__deco about__deco--5" aria-hidden="true"></div>
+	<div class="about__deco about__deco--6" aria-hidden="true"></div>
+
+	<section class="about__cluster" aria-labelledby="about-title">
+		<HexNode size="lg" glow>
+			<span class="about__sys-label">SYS.ID</span>
+			<h2 id="about-title">Danijel</h2>
+			<p>
+				I'm a programmer and an artist with a passion for videogames. I build games, software, websites and
+				interactive digital content.
+			</p>
+		</HexNode>
+		<div class="about__branch" aria-hidden="true"></div>
+		<div class="about__satellites">
+			<HexNode size="sm">
+				<span class="about__tag-label">LOC</span>
+				<span class="about__tag-value">Slovenia</span>
+			</HexNode>
+			<HexNode size="sm">
+				<span class="about__tag-label">AGE</span>
+				<span class="about__tag-value" data-about-age>{getAge()}</span>
+			</HexNode>
+			<HexNode size="sm">
+				<span class="about__tag-label">ROLE</span>
+				<span class="about__tag-value">Developer</span>
+			</HexNode>
+		</div>
+	</section>
+
+	<div class="about__spine-node" aria-hidden="true"></div>
+	<div class="about__cluster">
+		<HexNode size="photo" glow>
+			<img src="/content/static/images/me.jpg" alt="Danijel" width="750" height="791" />
+		</HexNode>
+	</div>
+
+	<div class="about__spine-node" aria-hidden="true"></div>
+	<section class="about__cluster" aria-labelledby="about-website">
+		<HexNode size="md" glow>
+			<span class="about__sys-label">NET.INFO</span>
+			<h2 id="about-website">This Website</h2>
+			<p>My own digital garden within cyberspace.</p>
+			<p>Zero ads, zero tracking.</p>
+		</HexNode>
+		<div class="about__branch" aria-hidden="true"></div>
+		<div class="about__satellites">
+			<HexNode size="sm">
+				<span class="about__tag-label">SOURCE</span>
+				<span class="about__tag-value">
+					<a href="https://github.com/metayeti/metayeti.net" target="_blank" rel="noopener noreferrer">GitHub</a>
+				</span>
+			</HexNode>
+			<HexNode size="sm">
+				<span class="about__tag-label">BLOG</span>
+				<span class="about__tag-value"><a href="/blog">Posts</a></span>
+			</HexNode>
+			<HexNode size="sm">
+				<span class="about__tag-label">WORK</span>
+				<span class="about__tag-value"><a href="/projects">Projects</a></span>
+			</HexNode>
+		</div>
+	</section>
+
+	<div class="about__spine-node" aria-hidden="true"></div>
+	<section class="about__cluster" aria-labelledby="about-favorites">
+		<HexNode size="lg" glow>
+			<span class="about__sys-label">FAV.DAT</span>
+			<h2 id="about-favorites">Favorites</h2>
+			<dl class="about__favorites">
+				<div><dt>Games</dt><dd>Commander Keen, Quake, C&amp;C, Fallout 1, WoW Classic</dd></div>
+				<div>
+					<dt>Music</dt>
+					<dd>
+						All <a href={goodMusic[0]} data-about-music="music" target="_blank" rel="noopener noreferrer">good music</a>
+						&amp; <a href={goodGameMusic[0]} data-about-music="games" target="_blank" rel="noopener noreferrer">game soundtracks</a>
+					</dd>
+				</div>
+				<div><dt>Lang</dt><dd>C++, JavaScript</dd></div>
+				<div><dt>Editors</dt><dd>Vim, VS Code, Notepad3</dd></div>
+				<div><dt>Authors</dt><dd>Roald Dahl, Frank Herbert, Terry Pratchett</dd></div>
+				<div><dt>Idols</dt><dd>John Romero, John Carmack, Chris Sawyer, Miki Muster</dd></div>
+			</dl>
+		</HexNode>
+		<div class="about__branch" aria-hidden="true"></div>
+		<div class="about__satellites">
+			<HexNode size="sm">
+				<span class="about__tag-label">COLORS</span>
+				<span class="about__colors" role="img" aria-label="Favorite colors: #77776b, #47d6ab, #645892">
+					<span class="about__swatch about__swatch--first"></span>
+					<span class="about__swatch about__swatch--second"></span>
+					<span class="about__swatch about__swatch--third"></span>
+				</span>
+			</HexNode>
+			<HexNode size="sm">
+				<span class="about__tag-label">COMPOSERS</span>
+				<span class="about__tag-value about__tag-value--tiny">Klepacki, Stafford</span>
+			</HexNode>
+			<HexNode size="sm">
+				<span class="about__tag-label">HEROES</span>
+				<span class="about__tag-value about__tag-value--tiny">Bugs Bunny, Asterix</span>
+			</HexNode>
+		</div>
+	</section>
+
+	<div class="about__spine-node" aria-hidden="true"></div>
+	<section class="about__cluster" aria-labelledby="about-skills">
+		<HexNode size="lg" glow>
+			<span class="about__sys-label">SKILL.LOG</span>
+			<h2 id="about-skills">Skills</h2>
+			<p>
+				I started programming at the age of 9 in Visual Basic 3. I then evolved through VB5/6, C, Pascal, C++,
+				C#, Java, Python, PHP, JavaScript and many others.
+			</p>
+			<p>
+				My favorite languages are C++ for raw power, and JavaScript for eloquent simplicity. I also make pixel
+				art, compose music and write.
+			</p>
+		</HexNode>
+		<div class="about__branch" aria-hidden="true"></div>
+		<div class="about__satellites">
+			<HexNode size="sm">
+				<span class="about__tag-label">CODE</span>
+				<span class="about__tag-value">
+					<a href="https://github.com/metayeti" target="_blank" rel="noopener noreferrer">GitHub</a>
+				</span>
+			</HexNode>
+			<HexNode size="sm">
+				<span class="about__tag-label">ART</span>
+				<span class="about__tag-value">Pixel Art</span>
+			</HexNode>
+			<HexNode size="sm">
+				<span class="about__tag-label">DAW</span>
+				<span class="about__tag-value">FL Studio</span>
+			</HexNode>
+		</div>
+	</section>
+
+	<div class="about__spine-node" aria-hidden="true"></div>
+	<section class="about__cluster" aria-labelledby="about-languages">
+		<HexNode size="md" glow>
+			<span class="about__sys-label">LANG.HUMAN</span>
+			<h2 id="about-languages">Languages</h2>
+			<p>Slovenian &middot; Serbo-Croatian &middot; English</p>
+		</HexNode>
+	</section>
+
+	<div class="about__spine-node" aria-hidden="true"></div>
+	<section class="about__cluster" aria-labelledby="about-contact">
+		<HexNode size="md" glow>
+			<span class="about__sys-label">COMMS.SYS</span>
+			<h2 id="about-contact">Contact</h2>
+			<p>If you wish to hire me, send an email to:</p>
+			<p><a href="mailto:metayetidev@gmail.com">metayetidev@gmail.com</a></p>
+		</HexNode>
+	</section>
+</main>
+
+<script>
+	import { getAge, goodMusic, goodGameMusic } from './AboutData.js';
+
+	const age = document.querySelector('[data-about-age]');
+	if (age) age.textContent = String(getAge());
+
+	const about = document.querySelector('.about');
+	if (about && 'IntersectionObserver' in window) {
+		const observer = new IntersectionObserver((entries) => {
+			for (const entry of entries) {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('about__cluster--visible');
+					observer.unobserve(entry.target);
+				}
+			}
+		}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+		about.querySelectorAll('.about__cluster').forEach((cluster) => observer.observe(cluster));
+		about.classList.add('about--reveal-ready');
+	}
+
+	const musicLinks = [
+		{ selector: '[data-about-music="music"]', choices: goodMusic },
+		{ selector: '[data-about-music="games"]', choices: goodGameMusic },
+	];
+
+	for (const { selector, choices } of musicLinks) {
+		const link = document.querySelector<HTMLAnchorElement>(selector);
+		if (!link) continue;
+
+		const selectNext = () => {
+			const available = choices.filter((url) => url !== link.href);
+			link.href = available[Math.floor(Math.random() * available.length)];
+		};
+
+		selectNext();
+		link.addEventListener('click', () => {
+			// Keep the current destination until the browser has followed the link.
+			window.setTimeout(selectNext, 0);
+		});
+	}
+</script>

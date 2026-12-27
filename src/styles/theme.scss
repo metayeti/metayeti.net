@@ -29,6 +29,22 @@
 	--color-content-flavor: #52dcff;
 	--color-content-link: #64748b;
 	--color-content-link--hover: #7dd3fc;
+	--color-about-panel: #20272b;
+	--color-about-border: #3a4b50;
+	--color-about-muted: #a7b8bd;
+	--color-about-accent: #8ad2dc;
+	--color-about-scanline: rgba(0, 0, 0, 0.025);
+	--color-about-glow: rgba(138, 210, 220, 0.07);
+	--color-about-glow-hover: rgba(138, 210, 220, 0.12);
+	--color-about-favorite-first: #77776b;
+	--color-about-favorite-second: #47d6ab;
+	--color-about-favorite-third: #645892;
+
+	// The footer remains dark in both themes.
+	--color-footer-bg: #121416;
+	--color-footer-fg: #96a5b0;
+	--color-footer-accent: #ffb48b;
+	--color-footer-icon-bg: #fff;
 
 	// The header and switch remain dark in both themes.
 	--color-header-banner-left: #292130;
@@ -92,4 +108,12 @@
 	--color-content-flavor: #07a9ce;
 	--color-content-link: #4d7e9b;
 	--color-content-link--hover: #15b6e2;
+	--color-about-panel: #f4f7f8;
+	--color-about-border: #bdcdd0;
+	--color-about-muted: #50636a;
+	--color-about-accent: #155e6b;
+	--color-about-scanline: rgba(38, 61, 74, 0.02);
+	--color-about-glow: rgba(21, 94, 107, 0.04);
+	--color-about-glow-hover: rgba(21, 94, 107, 0.07);
+	--color-footer-bg: #171a1d;
 }

@@ -1,0 +1,435 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/About/About.scss
+//  Description:  About page styles.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+@use '../../styles/responsive';
+
+$clip-wide: polygon(6% 0%, 94% 0%, 100% 50%, 94% 100%, 6% 100%, 0% 50%);
+$clip-satellite: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%);
+$clip-portrait: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+
+@keyframes about-drift {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-8px) rotate(2deg);
+	}
+}
+
+@keyframes about-spine-flow {
+	to {
+		background-position: 0 60px;
+	}
+}
+
+@keyframes about-flicker {
+	0%,
+	89%,
+	91%,
+	95%,
+	97%,
+	100% {
+		opacity: 1;
+	}
+	90% {
+		opacity: 0.35;
+	}
+	96% {
+		opacity: 0.55;
+	}
+}
+
+.about {
+	position: relative;
+	padding-top: 30px;
+	padding-bottom: 100px;
+	overflow: hidden;
+
+	&__scanlines {
+		position: fixed;
+		z-index: 50;
+		inset: 0;
+		pointer-events: none;
+		background: repeating-linear-gradient(
+			to bottom,
+			transparent 0,
+			transparent 3px,
+			var(--color-about-scanline) 3px,
+			var(--color-about-scanline) 4px
+		);
+	}
+
+	&__spine {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 50%;
+		width: 2px;
+		background: repeating-linear-gradient(to bottom, var(--color-about-border) 0, transparent 2px, transparent 8px);
+		mask-image: linear-gradient(to bottom, transparent, var(--color-content-fg) 8%, var(--color-content-fg) 92%, transparent);
+		transform: translateX(-50%);
+		animation: about-spine-flow 2s linear infinite;
+	}
+
+	&__spine-node {
+		position: relative;
+		z-index: 2;
+		width: 14px;
+		height: 16px;
+		margin: 0 auto;
+		clip-path: $clip-portrait;
+		background: var(--color-about-accent);
+		opacity: 0.5;
+		animation: about-flicker 6s infinite;
+
+		&::after {
+			position: absolute;
+			inset: 3px;
+			clip-path: $clip-portrait;
+			background: var(--color-global-bg);
+			content: '';
+		}
+	}
+
+	&__cluster {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 30px 0;
+		transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+
+		.about--reveal-ready & {
+			opacity: 0;
+			transform: translateY(40px);
+		}
+
+		.about--reveal-ready &--visible,
+		.about--reveal-ready &:focus-within {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	&__branch {
+		width: 2px;
+		height: 30px;
+		background: var(--color-about-border);
+	}
+
+	&__satellites {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	&__sys-label {
+		display: inline-block;
+		margin-bottom: 10px;
+		color: var(--color-about-accent);
+		font-family: var(--font-link);
+		font-size: 0.65rem;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		animation: about-flicker 7s infinite;
+	}
+
+	&__tag-label,
+	&__favorites dt {
+		display: block;
+		margin-bottom: 2px;
+		color: var(--color-about-accent);
+		font-family: var(--font-link);
+		font-size: 0.6rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	&__tag-value {
+		display: block;
+		font-size: 0.82rem;
+
+		&--tiny {
+			font-size: 0.72rem;
+		}
+	}
+
+	&__favorites {
+		display: grid;
+		gap: 6px 20px;
+		margin-top: 10px;
+		text-align: left;
+
+		@include responsive.size('sm') {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		> div {
+			padding: 6px 0;
+			border-bottom: 1px solid var(--color-about-border);
+		}
+
+		dd {
+			font-size: 0.88rem;
+			line-height: 1.5;
+		}
+	}
+
+	&__colors {
+		display: flex;
+		justify-content: center;
+		gap: 5px;
+		margin-top: 4px;
+	}
+
+	&__swatch {
+		width: 16px;
+		height: 16px;
+		border: 1px solid var(--color-about-border);
+		border-radius: 2px;
+		transition: transform 0.2s ease;
+
+		&:hover {
+			transform: scale(1.25);
+		}
+
+		&--first {
+			background-color: var(--color-about-favorite-first);
+		}
+		&--second {
+			background-color: var(--color-about-favorite-second);
+		}
+		&--third {
+			background-color: var(--color-about-favorite-third);
+		}
+	}
+
+	&__deco {
+		position: absolute;
+		clip-path: $clip-portrait;
+		background: var(--color-about-accent);
+		opacity: 0.06;
+		pointer-events: none;
+		animation: about-drift 12s ease-in-out infinite;
+
+		&--1 {
+			top: 8%;
+			left: 6%;
+			width: 60px;
+			height: 68px;
+		}
+		&--2 {
+			top: 25%;
+			right: 8%;
+			width: 40px;
+			height: 46px;
+			animation-delay: -3s;
+		}
+		&--3 {
+			top: 55%;
+			left: 3%;
+			width: 50px;
+			height: 57px;
+			animation-delay: -6s;
+		}
+		&--4 {
+			top: 75%;
+			right: 5%;
+			width: 35px;
+			height: 40px;
+			animation-delay: -9s;
+		}
+		&--5 {
+			top: 42%;
+			left: 12%;
+			width: 28px;
+			height: 32px;
+			animation-delay: -4.5s;
+		}
+		&--6 {
+			top: 88%;
+			left: 8%;
+			width: 45px;
+			height: 52px;
+			animation-delay: -7.5s;
+		}
+	}
+}
+
+.about-node {
+	position: relative;
+
+	h2 {
+		margin-bottom: 14px;
+		color: var(--color-content-fg);
+		font-family: var(--font-heading);
+		font-size: 1.9rem;
+		font-weight: 200;
+		background: linear-gradient(135deg, var(--color-content-fg), var(--color-about-accent));
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+
+	p {
+		padding-bottom: 6px;
+		font-size: 0.92rem;
+		line-height: 1.65;
+	}
+
+	a {
+		color: var(--color-about-accent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+		overflow-wrap: anywhere;
+
+		&:hover {
+			color: var(--color-content-fg);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--color-about-accent);
+			outline-offset: 3px;
+		}
+	}
+
+	&__border {
+		background: var(--color-about-border);
+	}
+
+	&__inner {
+		background: var(--color-about-panel);
+		text-align: center;
+	}
+
+	&--lg,
+	&--md {
+		width: 100%;
+
+		.about-node__border {
+			padding: 2px;
+			clip-path: $clip-wide;
+		}
+
+		.about-node__inner {
+			clip-path: $clip-wide;
+		}
+	}
+
+	&--lg {
+		max-width: 680px;
+
+		.about-node__inner {
+			padding: 45px 36px;
+
+			@include responsive.size('sm') {
+				padding: 55px 70px;
+			}
+		}
+	}
+
+	&--md {
+		max-width: 520px;
+
+		.about-node__inner {
+			padding: 38px 30px;
+
+			@include responsive.size('sm') {
+				padding: 45px 60px;
+			}
+		}
+	}
+
+	&--sm {
+		width: 155px;
+		flex-shrink: 0;
+
+		.about-node__border {
+			padding: 1px;
+			clip-path: $clip-satellite;
+		}
+
+		.about-node__inner {
+			display: flex;
+			min-height: 80px;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 22px 30px;
+			clip-path: $clip-satellite;
+			background: var(--color-global-bg);
+		}
+	}
+
+	&--photo {
+		width: min(250px, 100%);
+		aspect-ratio: 250 / 288;
+
+		@include responsive.size('sm') {
+			width: 280px;
+			aspect-ratio: 280 / 323;
+		}
+
+		.about-node__border,
+		.about-node__inner {
+			height: 100%;
+			clip-path: $clip-portrait;
+		}
+
+		.about-node__border {
+			padding: 2px;
+		}
+
+		.about-node__inner {
+			position: relative;
+			overflow: hidden;
+		}
+
+		img {
+			position: absolute;
+			top: calc(50% - 25px);
+			left: 50%;
+			width: 125%;
+			height: 125%;
+			object-fit: cover;
+			transform: translate(-50%, -50%);
+		}
+	}
+
+	&--glow {
+		filter: drop-shadow(0 0 8px var(--color-about-glow));
+		transition: filter 0.4s ease;
+
+		&:hover {
+			filter: drop-shadow(0 0 14px var(--color-about-glow-hover));
+		}
+	}
+
+	@media print {
+		.about--reveal-ready .about__cluster {
+			opacity: 1;
+			transform: none;
+		}
+	}
+}
