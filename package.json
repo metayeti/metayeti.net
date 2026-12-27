@@ -14,7 +14,9 @@
 	},
 	"dependencies": {
 		"astro": "^7.5.3",
-		"is-mobile": "^5.0.0"
+		"highlight.js": "^11.11.1",
+		"is-mobile": "^5.0.0",
+		"markdown-it": "^14.1.1"
 	},
 	"devDependencies": {
 		"prettier": "^3.10.3",

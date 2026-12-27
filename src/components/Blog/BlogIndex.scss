@@ -1,0 +1,317 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/Blog/BlogIndex.scss
+//  Description:  Blog listing and filter styles.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+@use '../../styles/responsive';
+
+.blog-index {
+	padding-top: 3rem;
+	padding-bottom: 5rem;
+
+	&__layout {
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+
+		@include responsive.size('lg') {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: 30px;
+		}
+	}
+
+	&__main {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__header {
+		margin-bottom: 2rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid var(--color-blog-border);
+
+		h2 {
+			font-family: var(--font-heading);
+			font-size: clamp(2.2rem, 5vw, 3rem);
+			font-weight: 400;
+		}
+	}
+
+	&__year {
+		margin-bottom: 3.5rem;
+
+		h3 {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+			margin-bottom: 1.25rem;
+			color: var(--color-blog-muted);
+			font-family: var(--font-heading);
+			font-size: 1.3rem;
+
+			&::after {
+				flex: 1;
+				border-top: 1px solid var(--color-blog-border);
+				content: '';
+			}
+		}
+	}
+
+	&__entries {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	&__entry {
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid var(--color-blog-border);
+	}
+
+	&__entry-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-bottom: 0.65rem;
+	}
+
+	&__tag,
+	&__filter-list button,
+	&__clear {
+		border: 1px solid var(--color-blog-border);
+		border-radius: 3px;
+		background: transparent;
+		color: var(--color-content-fg);
+		font-family: var(--font-base);
+		cursor: pointer;
+		transition: color 0.15s ease, border-color 0.15s ease;
+
+		&:hover:not(:disabled),
+		&[aria-pressed='true'] {
+			border-color: var(--color-blog-accent);
+			color: var(--color-blog-accent);
+		}
+
+		&:disabled {
+			cursor: default;
+		}
+	}
+
+	&__tag {
+		padding: 4px 8px;
+		font-size: 0.8rem;
+	}
+
+	&__entry-link {
+		display: block;
+		padding-left: 1rem;
+		border-left: 2px solid var(--color-blog-border);
+		background: transparent;
+		color: var(--color-content-fg);
+		text-decoration: none;
+		transition: border-color 0.15s ease;
+
+		&:hover {
+			border-color: var(--color-blog-accent);
+
+			h4 {
+				color: var(--color-blog-accent);
+			}
+		}
+
+		time {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			color: var(--color-blog-accent);
+			font-family: var(--font-base);
+			font-size: 0.85rem;
+			font-weight: 600;
+		}
+
+		h4 {
+			margin: 0.5rem 0 0.25rem;
+			font-family: var(--font-heading);
+			font-size: 1.25rem;
+			transition: color 0.15s ease;
+		}
+
+		p {
+			color: var(--color-blog-muted);
+			font-size: 0.9rem;
+			line-height: 1.5;
+		}
+	}
+
+	&__read {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		margin-top: 0.8rem;
+		color: var(--color-blog-accent);
+		font-size: 0.85rem;
+	}
+
+	&__icon {
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
+	}
+
+	&__active {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 1.5rem;
+		font-size: 0.85rem;
+	}
+
+	&__clear {
+		padding: 5px 9px;
+		font-size: 0.8rem;
+	}
+
+	&__empty {
+		margin-bottom: 2rem;
+		color: var(--color-blog-muted);
+	}
+
+	&__sidebar {
+		display: flex;
+		flex-direction: column;
+		gap: 1.75rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-blog-border);
+		background: transparent;
+
+		@include responsive.size('lg') {
+			position: sticky;
+			top: 20px;
+			width: 268px;
+			flex-shrink: 0;
+			padding: 0 0 0 1.5rem;
+			border-top: 0;
+			border-left: 1px solid var(--color-blog-border);
+		}
+	}
+
+	&__search-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	&__search-row {
+		display: flex;
+		border-bottom: 1px solid var(--color-blog-border);
+		background: transparent;
+
+		&:focus-within {
+			border-bottom-color: var(--color-blog-accent);
+		}
+
+		input {
+			width: 100%;
+			min-width: 0;
+			padding: 0.7rem;
+			border: 0;
+			background: transparent;
+			color: var(--color-content-fg);
+			font: inherit;
+		}
+
+		button {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 42px;
+			flex-shrink: 0;
+			border: 0;
+			background: transparent;
+			color: var(--color-blog-accent);
+			cursor: pointer;
+
+			&:disabled {
+				cursor: default;
+			}
+		}
+	}
+
+	&__search-icon {
+		width: 1.1rem;
+		height: 1.1rem;
+	}
+
+	&__filter {
+		padding-top: 1rem;
+		border-top: 1px solid var(--color-blog-border);
+
+		h3 {
+			margin-bottom: 0.75rem;
+			font-family: var(--font-heading);
+			font-size: 0.95rem;
+		}
+	}
+
+	&__search + &__filter {
+		border-top: 0;
+	}
+
+	&__filter-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+
+		button {
+			display: inline-flex;
+			align-items: stretch;
+			padding: 0;
+			overflow: hidden;
+			font-size: 0.8rem;
+			text-align: left;
+		}
+	}
+
+	&__filter-name,
+	&__filter-count {
+		padding: 4px 8px;
+	}
+
+	&__filter-count {
+		border-left: 1px solid var(--color-blog-border);
+		background: transparent;
+		font-weight: 700;
+	}
+
+	a:focus-visible,
+	button:focus-visible,
+	input:focus-visible {
+		outline: 2px solid var(--color-blog-accent);
+		outline-offset: 3px;
+	}
+
+	[hidden] {
+		display: none;
+	}
+}

@@ -1,0 +1,131 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/ImageGallery/ImageGallery.astro
+//  Description:  Image gallery with thumbnails and touch navigation.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import IconChevronLeft from '../../assets/icons/IconChevronLeft.svg';
+import IconChevronRight from '../../assets/icons/IconChevronRight.svg';
+import './ImageGallery.scss';
+
+interface Props {
+	images: { src: string; alt: string }[];
+	title: string;
+}
+
+const { images, title } = Astro.props;
+if (!images.length) throw new Error('An image gallery requires at least one image.');
+---
+
+<section class="image-gallery" data-gallery aria-label={`${title} image gallery`}>
+	<div class="image-gallery__stage" data-gallery-stage>
+		<img src={images[0].src} alt={images[0].alt || `${title} image 1`} data-gallery-image />
+		{images.length > 1 && (
+			<div class="image-gallery__controls" data-gallery-controls hidden>
+				<button class="image-gallery__arrow image-gallery__arrow--previous" type="button" aria-label="Previous image" data-gallery-previous disabled><IconChevronLeft aria-hidden="true" focusable="false" /></button>
+				<button class="image-gallery__arrow image-gallery__arrow--next" type="button" aria-label="Next image" data-gallery-next><IconChevronRight aria-hidden="true" focusable="false" /></button>
+				<span class="image-gallery__count" aria-live="polite" data-gallery-count>1 / {images.length}</span>
+			</div>
+		)}
+	</div>
+	{images.length > 1 && (
+		<>
+			<div class="image-gallery__thumbnails" data-gallery-thumbnails aria-label="Choose image" hidden>
+				{images.map((image, index) => (
+					<button
+						class="image-gallery__thumbnail"
+						type="button"
+						aria-label={`Show image ${index + 1}`}
+						aria-pressed={index === 0 ? 'true' : 'false'}
+						data-gallery-src={image.src}
+						data-gallery-alt={image.alt || `${title} image ${index + 1}`}
+					>
+						<img src={image.src} alt="" loading="lazy" />
+					</button>
+				))}
+			</div>
+			<noscript>
+				<ul class="image-gallery__fallback">
+					{images.map((image, index) => (
+						<li><a href={image.src}>{image.alt || `Image ${index + 1}`}</a></li>
+					))}
+				</ul>
+			</noscript>
+		</>
+	)}
+</section>
+
+<script>
+	for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+		const image = gallery.querySelector<HTMLImageElement>('[data-gallery-image]');
+		const stage = gallery.querySelector<HTMLElement>('[data-gallery-stage]');
+		const controls = gallery.querySelector<HTMLElement>('[data-gallery-controls]');
+		const thumbnails = gallery.querySelector<HTMLElement>('[data-gallery-thumbnails]');
+		if (!controls && !thumbnails) continue;
+
+		const previous = gallery.querySelector<HTMLButtonElement>('[data-gallery-previous]');
+		const next = gallery.querySelector<HTMLButtonElement>('[data-gallery-next]');
+		const count = gallery.querySelector<HTMLElement>('[data-gallery-count]');
+		const buttons = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-src]')];
+		if (!image || !stage || !controls || !thumbnails || !previous || !next || !count || buttons.length < 2) {
+			throw new Error('Image gallery controls are incomplete.');
+		}
+
+		let active = 0;
+		const select = (index: number) => {
+			active = Math.max(0, Math.min(buttons.length - 1, index));
+			const button = buttons[active];
+			const { gallerySrc, galleryAlt } = button.dataset;
+			if (!gallerySrc || galleryAlt === undefined) throw new Error('Image gallery data is incomplete.');
+			image.src = gallerySrc;
+			image.alt = galleryAlt;
+			previous.disabled = active === 0;
+			next.disabled = active === buttons.length - 1;
+			count.textContent = `${active + 1} / ${buttons.length}`;
+			buttons.forEach((item, itemIndex) => item.setAttribute('aria-pressed', String(itemIndex === active)));
+
+			const containerRect = thumbnails.getBoundingClientRect();
+			const buttonRect = button.getBoundingClientRect();
+			const left = containerRect.left + thumbnails.clientLeft;
+			const right = left + thumbnails.clientWidth;
+			if (buttonRect.left < left) thumbnails.scrollBy({ left: buttonRect.left - left, behavior: 'smooth' });
+			else if (buttonRect.right > right) thumbnails.scrollBy({ left: buttonRect.right - right, behavior: 'smooth' });
+		};
+
+		previous.addEventListener('click', () => select(active - 1));
+		next.addEventListener('click', () => select(active + 1));
+		buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+
+		let touchStart: { x: number; y: number } | null = null;
+		stage.addEventListener('pointerdown', (event) => {
+			if (event.pointerType !== 'touch' || (event.target instanceof Element && event.target.closest('button'))) return;
+			touchStart = { x: event.clientX, y: event.clientY };
+		});
+		stage.addEventListener('pointerup', (event) => {
+			if (!touchStart || event.pointerType !== 'touch') return;
+			const x = event.clientX - touchStart.x;
+			const y = event.clientY - touchStart.y;
+			touchStart = null;
+			if (Math.abs(x) >= 48 && Math.abs(x) >= Math.abs(y) * 1.25) select(active + (x < 0 ? 1 : -1));
+		});
+		stage.addEventListener('pointercancel', () => { touchStart = null; });
+		controls.hidden = false;
+		thumbnails.hidden = false;
+	}
+</script>

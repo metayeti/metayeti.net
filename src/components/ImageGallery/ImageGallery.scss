@@ -1,0 +1,129 @@
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/ImageGallery/ImageGallery.scss
+//  Description:  Image gallery styles.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+@use '../../styles/responsive';
+
+.image-gallery {
+	width: 100%;
+	margin: 2rem 0 3rem;
+
+	&__stage {
+		position: relative;
+		height: 320px;
+		overflow: hidden;
+		border: 1px solid var(--color-blog-border);
+		background: var(--color-blog-gallery-bg);
+		touch-action: pan-y;
+
+		@include responsive.size('sm') {
+			height: 480px;
+		}
+
+		> img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+	}
+
+	&__arrow {
+		position: absolute;
+		top: 50%;
+		width: 42px;
+		height: 42px;
+		border: 1px solid var(--color-blog-border);
+		background: var(--color-blog-panel);
+		color: var(--color-content-fg);
+		font-size: 1.7rem;
+		line-height: 1;
+		cursor: pointer;
+		transform: translateY(-50%);
+
+		svg {
+			width: 1rem;
+			height: 1rem;
+		}
+
+		&--previous { left: 10px; }
+		&--next { right: 10px; }
+		&:disabled { opacity: 0.4; cursor: default; }
+	}
+
+	&__count {
+		position: absolute;
+		right: 10px;
+		bottom: 10px;
+		padding: 5px 8px;
+		border: 1px solid var(--color-blog-border);
+		background: var(--color-blog-panel);
+		font-family: var(--font-code);
+		font-size: 0.75rem;
+	}
+
+	&__thumbnails {
+		display: flex;
+		gap: 10px;
+		margin-top: 12px;
+		padding: 2px 2px 8px;
+		overflow-x: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-blog-accent) var(--color-blog-code-bg);
+	}
+
+	&__thumbnail {
+		flex: 0 0 112px;
+		aspect-ratio: 16 / 9;
+		padding: 0;
+		overflow: hidden;
+		border: 1px solid var(--color-blog-border);
+		background: var(--color-blog-gallery-bg);
+		opacity: 0.65;
+		cursor: pointer;
+
+		&:hover,
+		&[aria-pressed='true'] {
+			border-color: var(--color-blog-accent);
+			opacity: 1;
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+	}
+
+	button:focus-visible {
+		outline: 2px solid var(--color-blog-accent);
+		outline-offset: 2px;
+	}
+
+	&__fallback {
+		margin-top: 1rem;
+		padding-left: 1.5rem;
+	}
+
+	[hidden] {
+		display: none;
+	}
+}

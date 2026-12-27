@@ -1,0 +1,36 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/pages/blog/[...path].astro
+//  Description:  Statically generated blog article pages.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPost from '../../components/Blog/BlogPost.astro';
+import { createBlogPaths, loadBlogEntries } from '../../lib/blog.js';
+
+export async function getStaticPaths() {
+	return createBlogPaths(await loadBlogEntries());
+}
+
+const { post, pageIndex } = Astro.props;
+---
+
+<BaseLayout title={`${post.title} | metayeti.net`}>
+	<BlogPost post={post} pageIndex={pageIndex} />
+</BaseLayout>

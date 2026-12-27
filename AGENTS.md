@@ -5,7 +5,7 @@
 - Never alter `README.md`.
 - This is the Astro reimplementation of metayeti.net. The React reference is at `D:\Projects\Websites\metayeti_reference`; use it for feature parity where appropriate, but implement changes step by step.
 - Astro pages live in `src/pages`, shared document layouts in `src/layouts`, and global Sass in `src/styles`.
-- The home, projects, and blog pages are placeholders. Do not assume the reference site's features have already been ported.
+- The home and projects pages are placeholders. Do not assume the reference site's other features have already been ported.
 - The About page keeps its profile, favorites, and music links in `src/components/About`; the age is refreshed in the browser so static builds do not become stale. Hexagonal panels use the current theme and remain visible without JavaScript.
 - `SiteHeader` is part of the shared layout and scrolls with the page. It contains the banner, social links, and primary navigation; the selected navigation link is derived from the current URL.
 - `SiteFooter` is shared by all pages; its version comes from `package.json` and its copyright year refreshes in the browser.
@@ -19,7 +19,10 @@
 - Put trusted source SVG icons in `dev/icons` and run `npm run generate:icons` to create Astro-importable SVGs in `src/assets/icons`. Edit the source icons, not the generated output; source comments and attribution are retained, but do not add a generated comment header.
 - Generated icons use `currentColor`, preserve `none` paints and stroke geometry, and retain or derive a `viewBox`. Complex effects, embedded-alpha colors, and unsupported styles require manual simplification; generation reports errors instead of changing them silently. Removed source icons do not automatically delete generated files.
 - The reference listings determine which items are published; do not generate pages for unlisted content without an explicit decision.
-- Blog and project page generation is not implemented yet.
+- The blog reads `content/blog/listing.json` and the listed entries' `article.md` files at build time. `src/lib/blog.js` renders the content and generates article paths; unlisted Markdown is not published.
+- Blog Markdown is trusted author content and may contain raw HTML. It supports `--PAGE BREAK--`, `:::gallery` blocks containing Markdown images, standalone YouTube URLs, numbered code blocks, and fenced-code line ranges such as ` ```js {1,3-5} `; relative assets resolve under the corresponding `/content/blog/<slug>/` URL.
+- Blog articles, numbered pages, and raw Markdown downloads are statically generated. Index filters, gallery controls, the table of contents, and lazy Giscus comments are progressively enhanced in the browser.
+- Project page generation is not implemented yet.
 - Existing content and the ignored `temp` directory are not generated build output; preserve them. The reference React project's SPA rewrite configuration has not been copied.
 
 ## Style
@@ -32,6 +35,7 @@
 - Define theme and component colors as variables in `src/styles/theme.scss`; header colors remain dark in both themes.
 - Follow the shared Prettier configuration; the Astro and Prettier VS Code extensions are recommended.
 - Keep `main.scss` for general styles and imports, `base.scss` for foundational resets, `fonts.scss` for fonts, `theme.scss` for theme variables, and `responsive.scss` for breakpoint mixins.
+- IBM Plex Sans is the site-wide content font; headings, navigation, and code retain their dedicated font variables.
 - Use Sass `@use`; import `responsive.scss` in the stylesheet that needs its mixins. Keep CSS font imports before emitted CSS rules.
 - Update this guide when project conventions or implementation details change.
 - Use comments to explain non-obvious code decisions and clarify the purpose of complex sections.
@@ -45,3 +49,4 @@
 - `npm run preview`: serve the production build locally.
 - `npm run generate:icons`: normalize all source SVG icons for Astro.
 - `node --test tests/generateIcons.test.js`: run the focused icon normalization tests.
+- `node --test tests/blog.test.js`: run the focused blog content and route-generation tests.

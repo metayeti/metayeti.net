@@ -10,7 +10,7 @@
 //  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 //
 //  File:         src/pages/blog.astro
-//  Description:  Placeholder for the blog page.
+//  Description:  Blog index page.
 //
 //  Author:       Danijel Durakovic <metayetidev@gmail.com>
 //
@@ -21,10 +21,9 @@
 //
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogIndex from '../components/Blog/BlogIndex.astro';
 ---
 
-<BaseLayout>
-	<main class="page">
-		<h2>Blog</h2>
-	</main>
+<BaseLayout title="Blog | metayeti.net">
+	<BlogIndex />
 </BaseLayout>

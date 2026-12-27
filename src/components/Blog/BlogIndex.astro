@@ -1,0 +1,196 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/Blog/BlogIndex.astro
+//  Description:  Blog listing and filters.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import { formatBlogDate, loadBlogEntries } from '../../lib/blog.js';
+import IconCalendar from '../../assets/icons/IconCalendar.svg';
+import IconChevronRight from '../../assets/icons/IconChevronRight.svg';
+import IconSearch from '../../assets/icons/IconSearch.svg';
+import './BlogIndex.scss';
+
+const posts = await loadBlogEntries();
+const groups = new Map();
+const tags = new Map();
+for (const post of posts) {
+	const year = post['date-published'].slice(0, 4);
+	if (!groups.has(year)) groups.set(year, []);
+	groups.get(year).push(post);
+	for (const tag of post.tags) tags.set(tag, (tags.get(tag) ?? 0) + 1);
+}
+const years = [...groups.entries()].sort(([a], [b]) => Number(b) - Number(a));
+const topics = [...tags.entries()].sort(([a], [b]) => a.localeCompare(b));
+---
+
+<main class="page blog-index" data-blog-index>
+	<div class="blog-index__layout">
+		<div class="blog-index__main">
+			<header class="blog-index__header">
+				<h2>Blog</h2>
+			</header>
+
+			<div class="blog-index__active" data-blog-active hidden>
+				<span data-blog-active-label aria-live="polite"></span>
+				<button type="button" class="blog-index__clear" data-blog-clear>Clear filters</button>
+			</div>
+			<p class="blog-index__empty" data-blog-empty role="status" hidden>No posts found.</p>
+
+			{years.map(([year, entries]) => (
+				<section class="blog-index__year" data-blog-year-group>
+					<h3>{year}</h3>
+					<div class="blog-index__entries">
+						{entries.map((post) => (
+							<article
+								class="blog-index__entry"
+								data-blog-entry
+								data-year={year}
+								data-tags={JSON.stringify(post.tags)}
+								data-search={`${post.title} ${post.description} ${post.tags.join(' ')}`.toLowerCase()}
+							>
+								<div class="blog-index__entry-tags">
+									{post.tags.map((tag) => (
+										<button type="button" class="blog-index__tag" data-blog-tag={tag} aria-pressed="false" disabled>{tag}</button>
+									))}
+								</div>
+								<a href={`/blog/${post.slug}`} class="blog-index__entry-link">
+									<time datetime={post['date-published']}>
+										<IconCalendar class="blog-index__icon" aria-hidden="true" focusable="false" />
+										{formatBlogDate(post['date-published'], false)}
+									</time>
+									<h4>{post.title}</h4>
+									<p>{post.description}</p>
+									<span class="blog-index__read">Read article <IconChevronRight class="blog-index__icon" aria-hidden="true" focusable="false" /></span>
+								</a>
+							</article>
+						))}
+					</div>
+				</section>
+			))}
+		</div>
+
+		<aside class="blog-index__sidebar" aria-label="Blog filters">
+			<form class="blog-index__search" data-blog-search-form>
+				<label class="blog-index__search-label" for="blog-search">Search posts</label>
+				<div class="blog-index__search-row">
+					<input id="blog-search" type="search" name="search" placeholder="Search posts..." maxlength="99" disabled />
+					<button type="submit" aria-label="Search" disabled><IconSearch class="blog-index__search-icon" aria-hidden="true" focusable="false" /></button>
+				</div>
+			</form>
+			<section class="blog-index__filter">
+				<h3>Topics</h3>
+				<div class="blog-index__filter-list">
+					{topics.map(([tag, count]) => (
+						<button type="button" data-blog-tag={tag} aria-label={`${tag}: ${count} ${count === 1 ? 'post' : 'posts'}`} aria-pressed="false" disabled>
+							<span class="blog-index__filter-name">{tag}</span><span class="blog-index__filter-count">{count}</span>
+						</button>
+					))}
+				</div>
+			</section>
+			<section class="blog-index__filter">
+				<h3>Years</h3>
+				<div class="blog-index__filter-list">
+					{years.map(([year, entries]) => (
+						<button type="button" data-blog-year={year} aria-label={`${year}: ${entries.length} ${entries.length === 1 ? 'post' : 'posts'}`} aria-pressed="false" disabled>
+							<span class="blog-index__filter-name">{year}</span><span class="blog-index__filter-count">{entries.length}</span>
+						</button>
+					))}
+				</div>
+			</section>
+			<noscript>Enable JavaScript to filter the blog posts.</noscript>
+		</aside>
+	</div>
+</main>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-blog-index]');
+	if (root) {
+		const search = root.querySelector<HTMLInputElement>('#blog-search');
+		const form = root.querySelector<HTMLFormElement>('[data-blog-search-form]');
+		const submit = root.querySelector<HTMLButtonElement>('[data-blog-search-form] button[type="submit"]');
+		const entries = [...root.querySelectorAll<HTMLElement>('[data-blog-entry]')];
+		const groups = [...root.querySelectorAll<HTMLElement>('[data-blog-year-group]')];
+		const tags = [...root.querySelectorAll<HTMLButtonElement>('[data-blog-tag]')];
+		const years = [...root.querySelectorAll<HTMLButtonElement>('[data-blog-year]')];
+		const active = root.querySelector<HTMLElement>('[data-blog-active]');
+		const activeLabel = root.querySelector<HTMLElement>('[data-blog-active-label]');
+		const clear = root.querySelector<HTMLButtonElement>('[data-blog-clear]');
+		const empty = root.querySelector<HTMLElement>('[data-blog-empty]');
+		if (!search || !form || !submit || !active || !activeLabel || !clear || !empty) {
+			throw new Error('Blog filter controls are incomplete.');
+		}
+
+		let selectedTag = '';
+		let selectedYear = '';
+		const update = () => {
+			const query = search.value.trim().toLowerCase();
+			let visible = 0;
+			for (const entry of entries) {
+				const { tags: entryTagData, year: entryYear, search: entrySearch } = entry.dataset;
+				if (entryTagData === undefined || entryYear === undefined || entrySearch === undefined) {
+					throw new Error('Blog entry filter data is incomplete.');
+				}
+				const entryTags = JSON.parse(entryTagData);
+				const matches = (!selectedTag || entryTags.includes(selectedTag)) &&
+					(!selectedYear || entryYear === selectedYear) &&
+					(!query || entrySearch.includes(query));
+				entry.hidden = !matches;
+				if (matches) visible += 1;
+			}
+			for (const group of groups) group.hidden = !group.querySelector('[data-blog-entry]:not([hidden])');
+			for (const tag of tags) tag.setAttribute('aria-pressed', String(tag.dataset.blogTag === selectedTag));
+			for (const year of years) year.setAttribute('aria-pressed', String(year.dataset.blogYear === selectedYear));
+			const filters = [
+				selectedTag && `Tag: ${selectedTag}`,
+				selectedYear && `Year: ${selectedYear}`,
+				query && `Search: "${search.value.trim()}"`,
+			].filter(Boolean);
+			active.hidden = filters.length === 0;
+			activeLabel.textContent = filters.join(' · ');
+			empty.hidden = visible > 0;
+		};
+
+		search.disabled = false;
+		submit.disabled = false;
+		for (const button of [...tags, ...years]) button.disabled = false;
+		search.addEventListener('input', update);
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			search.focus();
+		});
+		for (const tag of tags) tag.addEventListener('click', () => {
+			const value = tag.dataset.blogTag;
+			if (value === undefined) throw new Error('Blog tag filter is missing its value.');
+			selectedTag = selectedTag === value ? '' : value;
+			update();
+		});
+		for (const year of years) year.addEventListener('click', () => {
+			const value = year.dataset.blogYear;
+			if (value === undefined) throw new Error('Blog year filter is missing its value.');
+			selectedYear = selectedYear === value ? '' : value;
+			update();
+		});
+		clear.addEventListener('click', () => {
+			selectedTag = '';
+			selectedYear = '';
+			search.value = '';
+			update();
+		});
+	}
+</script>

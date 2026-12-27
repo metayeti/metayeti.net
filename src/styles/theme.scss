@@ -39,6 +39,19 @@
 	--color-about-favorite-first: #77776b;
 	--color-about-favorite-second: #47d6ab;
 	--color-about-favorite-third: #645892;
+	--color-blog-panel: #20272b;
+	--color-blog-border: #3a4b50;
+	--color-blog-muted: #a7b8bd;
+	--color-blog-accent: #8ad2dc;
+	--color-blog-toc-active-bg: rgba(138, 210, 220, 0.12);
+	--color-blog-code-bg: #11191d;
+	--color-blog-gallery-bg: #080b0c;
+	--color-blog-code-highlight: rgba(138, 210, 220, 0.12);
+	--color-blog-code-keyword: #ff9a91;
+	--color-blog-code-title: #d3b5ff;
+	--color-blog-code-value: #8ecbff;
+	--color-blog-code-string: #add9b3;
+	--color-blog-code-comment: #a4b2bc;
 
 	// The footer remains dark in both themes.
 	--color-footer-bg: #121416;
@@ -115,5 +128,18 @@
 	--color-about-scanline: rgba(38, 61, 74, 0.02);
 	--color-about-glow: rgba(21, 94, 107, 0.04);
 	--color-about-glow-hover: rgba(21, 94, 107, 0.07);
+	--color-blog-panel: #f4f7f8;
+	--color-blog-border: #bdcdd0;
+	--color-blog-muted: #50636a;
+	--color-blog-accent: #155e6b;
+	--color-blog-toc-active-bg: rgba(21, 94, 107, 0.1);
+	--color-blog-code-bg: #e7eef0;
+	--color-blog-gallery-bg: #f4f7f8;
+	--color-blog-code-highlight: rgba(21, 94, 107, 0.1);
+	--color-blog-code-keyword: #ad2525;
+	--color-blog-code-title: #6939a1;
+	--color-blog-code-value: #155c95;
+	--color-blog-code-string: #256c36;
+	--color-blog-code-comment: #53636b;
 	--color-footer-bg: #171a1d;
 }

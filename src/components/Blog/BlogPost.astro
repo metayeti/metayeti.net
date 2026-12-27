@@ -1,0 +1,169 @@
+---
+//
+//  metayeti.net
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  Copyright (c) 2027-present metayeti.net
+//  All rights reserved.
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  File:         src/components/Blog/BlogPost.astro
+//  Description:  Static blog article page.
+//
+//  Author:       Danijel Durakovic <metayetidev@gmail.com>
+//
+//  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+//
+//  NOTE:         -
+//  TODO:         -
+//
+
+import { blogPageUrl, formatBlogDate } from '../../lib/blog.js';
+import IconCalendar from '../../assets/icons/IconCalendar.svg';
+import IconChevronLeft from '../../assets/icons/IconChevronLeft.svg';
+import IconChevronRight from '../../assets/icons/IconChevronRight.svg';
+import IconDownload from '../../assets/icons/IconDownload.svg';
+import IconPages from '../../assets/icons/IconPages.svg';
+import IconTime from '../../assets/icons/IconTime.svg';
+import ImageGallery from '../ImageGallery/ImageGallery.astro';
+import BlogComments from './BlogComments.astro';
+import './BlogPost.scss';
+
+interface Props {
+	post: {
+		title: string;
+		slug: string;
+		description: string;
+		tags: string[];
+		'date-published': string;
+		'date-updated'?: string;
+		pages: ({ type: 'markdown'; html: string } | { type: 'gallery'; images: { src: string; alt: string }[] })[][];
+		headings: { id: string; text: string; level: number; pageIndex: number }[];
+		readingMinutes: number;
+	};
+	pageIndex: number;
+}
+
+const { post, pageIndex } = Astro.props;
+const pageUrl = (index: number) => blogPageUrl(post.slug, index);
+---
+
+<main class="page blog-post">
+	<div class:list={['blog-post__layout', { 'blog-post__layout--with-sidebar': post.headings.length > 0 }]}>
+		<div class="blog-post__main">
+			<a href="/blog" class="blog-post__back"><IconChevronLeft class="blog-post__icon" aria-hidden="true" focusable="false" /> Back to blog</a>
+			<header class="blog-post__header">
+				<div class="blog-post__tags">
+					{post.tags.map((tag) => <span class="blog-post__tag">{tag}</span>)}
+				</div>
+				<h2>{post.title}</h2>
+				<p class="blog-post__description">{post.description}</p>
+				<div class="blog-post__meta">
+					<span class="blog-post__meta-item"><IconCalendar class="blog-post__icon" aria-hidden="true" focusable="false" /><time datetime={post['date-published']}>{formatBlogDate(post['date-published'])}</time></span>
+					<span class="blog-post__meta-item"><IconTime class="blog-post__icon" aria-hidden="true" focusable="false" />{post.readingMinutes} min read</span>
+					{post.pages.length > 1 && (
+						<span class="blog-post__meta-pages">
+							<IconPages class="blog-post__icon" aria-hidden="true" focusable="false" />
+							Page {pageIndex + 1} of {post.pages.length}
+							<span class="blog-post__meta-page-nav">
+								{pageIndex > 0 ? <a href={pageUrl(pageIndex - 1)} aria-label="Previous page"><IconChevronLeft class="blog-post__icon" aria-hidden="true" focusable="false" /></a> : <button type="button" aria-label="Previous page" disabled><IconChevronLeft class="blog-post__icon" aria-hidden="true" focusable="false" /></button>}
+								{pageIndex < post.pages.length - 1 ? <a href={pageUrl(pageIndex + 1)} aria-label="Next page"><IconChevronRight class="blog-post__icon" aria-hidden="true" focusable="false" /></a> : <button type="button" aria-label="Next page" disabled><IconChevronRight class="blog-post__icon" aria-hidden="true" focusable="false" /></button>}
+							</span>
+						</span>
+					)}
+				</div>
+			</header>
+
+			<article class="blog-post__article">
+				{post.pages[pageIndex].map((block) => block.type === 'gallery' ? (
+					<ImageGallery images={block.images} title={post.title} />
+				) : (
+					<div class="blog-article" set:html={block.html} />
+				))}
+			</article>
+
+			{post.pages.length > 1 && (
+				<nav class="blog-post__pagination" aria-label="Article pages">
+					{pageIndex > 0 ? <a href={pageUrl(pageIndex - 1)} aria-label="Previous page"><IconChevronLeft class="blog-post__icon" aria-hidden="true" focusable="false" /></a> : <button type="button" aria-label="Previous page" disabled><IconChevronLeft class="blog-post__icon" aria-hidden="true" focusable="false" /></button>}
+					<div class="blog-post__page-numbers">
+						{post.pages.map((_, index) => (
+							<a href={pageUrl(index)} aria-current={index === pageIndex ? 'page' : undefined}>{index + 1}</a>
+						))}
+					</div>
+					{pageIndex < post.pages.length - 1 ? <a href={pageUrl(pageIndex + 1)} aria-label="Next page"><IconChevronRight class="blog-post__icon" aria-hidden="true" focusable="false" /></a> : <button type="button" aria-label="Next page" disabled><IconChevronRight class="blog-post__icon" aria-hidden="true" focusable="false" /></button>}
+				</nav>
+			)}
+
+			<footer class="blog-post__footer">
+				<div class="blog-post__footer-row">
+					<p>Article last updated: <time datetime={post['date-updated'] || post['date-published']}>{formatBlogDate(post['date-updated'] || post['date-published'])}</time></p>
+					<a href={`/blog/${post.slug}/article.md`} download="article.md" aria-label="Download raw Markdown"><IconDownload class="blog-post__icon" aria-hidden="true" focusable="false" /> Raw</a>
+				</div>
+				<div class="blog-post__author">
+					<h3>About the author</h3>
+					<p><a href="/about">Danijel Durakovic</a> &mdash; programmer, game developer, blogger, digital shaman etc.</p>
+				</div>
+			</footer>
+		</div>
+
+		{post.headings.length > 0 && (
+			<aside class="blog-post__sidebar">
+				<nav class="blog-post__toc" aria-label="Table of contents" data-blog-toc>
+					<h3>Contents</h3>
+					<ul>
+						{post.headings.map((heading) => (
+							<li class={`blog-post__toc-item blog-post__toc-item--h${heading.level}`}>
+								<a href={`${pageUrl(heading.pageIndex)}#${heading.id}`} data-heading-id={heading.id}>{heading.text}</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			</aside>
+		)}
+	</div>
+	<BlogComments />
+</main>
+
+<script>
+	const toc = document.querySelector<HTMLElement>('[data-blog-toc]');
+	if (toc) {
+		const links = [...toc.querySelectorAll<HTMLAnchorElement>('[data-heading-id]')];
+		const currentHeadings = links.map((link) => ({
+			link,
+			heading: document.getElementById(link.dataset.headingId || ''),
+		})).filter((item) => item.heading);
+
+		let hash = window.location.hash.slice(1);
+		try {
+			hash = decodeURIComponent(hash);
+		} catch (error) {
+			console.warn('Unable to decode the article URL fragment:', error);
+		}
+		if (hash && !document.getElementById(hash)) {
+			const destination = links.find((link) => link.dataset.headingId === hash);
+			if (destination) window.location.replace(destination.href);
+		}
+
+		const update = () => {
+			let active = currentHeadings[0];
+			for (const item of currentHeadings) {
+				if (item.heading && item.heading.getBoundingClientRect().top <= window.innerHeight * 0.2) active = item;
+			}
+			for (const link of links) {
+				if (link === active?.link) link.setAttribute('aria-current', 'location');
+				else link.removeAttribute('aria-current');
+			}
+		};
+		let ticking = false;
+		const onScroll = () => {
+			if (ticking) return;
+			ticking = true;
+			window.requestAnimationFrame(() => { update(); ticking = false; });
+		};
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+		update();
+	}
+</script>

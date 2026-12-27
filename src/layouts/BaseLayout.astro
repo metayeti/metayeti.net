@@ -23,6 +23,12 @@
 import '../styles/main.scss';
 import SiteHeader from '../components/SiteHeader/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter/SiteFooter.astro';
+
+interface Props {
+	title?: string;
+}
+
+const { title = 'metayeti.net' } = Astro.props;
 ---
 
 <!doctype html>
@@ -38,7 +44,7 @@ import SiteFooter from '../components/SiteFooter/SiteFooter.astro';
 				console.warn('Unable to load the site theme:', error);
 			}
 		</script>
-		<title>metayeti.net</title>
+		<title>{title}</title>
 	</head>
 	<body>
 		<div id="metayeti">
