@@ -9,7 +9,7 @@
 - The home page shows the first three listed blog posts and up to six featured projects from the project listing. Featured projects share the project index's animated screenshot preview behavior.
 - The About page keeps its profile, favorites, and music links in `src/components/About`; the age is refreshed in the browser so static builds do not become stale. Hexagonal panels use the current theme and remain visible without JavaScript.
 - `SiteHeader` is part of the shared layout and scrolls with the page. It contains the banner, social links, and primary navigation; the selected navigation link is derived from the current URL.
-- `SiteFooter` is shared by all pages; its version comes from `package.json` and its copyright year refreshes in the browser.
+- `SiteFooter` is shared by all pages and follows the current theme; its version comes from `package.json` and its copyright year refreshes in the browser.
 - Primary navigation visually selects a clicked link while its page loads and restores the URL-derived selection when a page is shown from the browser cache; `aria-current` continues to describe the actual page.
 - Theme selection uses the `lightmode` class on `html` and the reference site's `site-theme` localStorage values (`lightmode` and `default`). Apply the stored theme before painting and keep the switch state accessible.
 - Theme switch sound effects play on desktop only. Device detection uses `is-mobile` with tablet and iPad feature detection enabled, not viewport size.
@@ -37,7 +37,7 @@
 - Define theme and component colors as variables in `src/styles/theme.scss`; header colors remain dark in both themes.
 - Follow the shared Prettier configuration; the Astro and Prettier VS Code extensions are recommended.
 - Keep `main.scss` for general styles and imports, `base.scss` for foundational resets, `fonts.scss` for fonts, `theme.scss` for theme variables, and `responsive.scss` for breakpoint mixins.
-- Barlow is the site-wide content font; headings, navigation, and code retain their dedicated font variables.
+- Barlow is the site-wide content font; the site title uses Press Start 2P, while headings, navigation, and code retain their dedicated font variables.
 - Use Sass `@use`; import `responsive.scss` in the stylesheet that needs its mixins. Keep CSS font imports before emitted CSS rules.
 - Update this guide when project conventions or implementation details change.
 - Use comments to explain non-obvious code decisions and clarify the purpose of complex sections.

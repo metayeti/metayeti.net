@@ -58,7 +58,7 @@
 	&__yeti {
 		position: absolute;
 		top: 0;
-		left: 184px;
+		left: 270px;
 		width: 220px;
 		height: 78px;
 		background-image: url('../../assets/images/yeti.png');
@@ -67,11 +67,7 @@
 
 		@media (width < 1000px) {
 			top: 10px;
-			left: 174px;
-		}
-
-		@media (width < 950px) {
-			left: 154px;
+			left: 260px;
 		}
 
 		@media (width < 900px) {
@@ -81,19 +77,11 @@
 
 	&__title {
 		position: relative;
-		font-family: var(--font-code);
-		font-size: clamp(13px, 4vw, 20px);
+		font-family: var(--font-brand);
+		font-size: 12px;
 		font-weight: 400;
 		line-height: 82px;
 		color: var(--color-header-banner-title);
-
-		@include responsive.size('xs') {
-			font-size: 20px;
-		}
-	}
-
-	&__title-accent {
-		color: var(--color-header-banner-title-accent);
 	}
 
 	&__scanlines {

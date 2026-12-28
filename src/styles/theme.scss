@@ -64,8 +64,10 @@
 	--color-home-card-shadow: rgba(0, 0, 0, 0.35);
 	--color-home-eyebrow: #929b9f;
 
-	// The footer remains dark in both themes.
+	// Footer colors.
 	--color-footer-bg: #121416;
+	--color-footer-texture: transparent;
+	--color-footer-shadow: rgba(0, 0, 0, 0.2);
 	--color-footer-fg: #96a5b0;
 	--color-footer-accent: #ffb48b;
 	--color-footer-icon-bg: #fff;
@@ -73,8 +75,7 @@
 	// The header and switch remain dark in both themes.
 	--color-header-banner-left: #292130;
 	--color-header-banner-right: #b9e6fb;
-	--color-header-banner-title: #fff;
-	--color-header-banner-title-accent: #a7e8f0;
+	--color-header-banner-title: #a7e8f0;
 	--color-header-banner-scanline: rgba(0, 0, 0, 0.1);
 	--color-header-social-bg: #16191d;
 	--color-header-social-bg-hover: #0a0c0e;
@@ -158,5 +159,9 @@
 	--color-home-card-border: #354248;
 	--color-home-card-shadow: rgba(37, 61, 70, 0.16);
 	--color-home-eyebrow: #596267;
-	--color-footer-bg: #171a1d;
+	--color-footer-bg: #f6f8fa;
+	--color-footer-texture: rgba(0, 0, 0, 0.025);
+	--color-footer-shadow: rgba(0, 0, 0, 0.14);
+	--color-footer-fg: #2b3d48;
+	--color-footer-accent: #9d4114;
 }
