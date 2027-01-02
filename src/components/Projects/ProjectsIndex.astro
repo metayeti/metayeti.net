@@ -29,7 +29,10 @@ const categories: ProjectCategory[] = await loadProjectCategories();
 ---
 
 <main class="page projects" data-projects>
-	<header class="projects__header"><h2>Projects</h2></header>
+	<header class="projects__header">
+		<p class="projects__eyebrow">Pixels with purpose</p>
+		<h2>Projects</h2>
+	</header>
 	<nav class="projects__tabs" aria-label="Project categories" data-project-tabs>
 		{categories.map((category) => (
 			<a class="projects__tab" id={`projects-tab-${category.id}`} href={`#projects-${category.id}`} data-project-tab>

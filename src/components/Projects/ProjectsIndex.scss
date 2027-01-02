@@ -28,10 +28,21 @@
 		padding-bottom: 1.25rem;
 
 		h2 {
+			margin: 10px 0 0;
 			font-family: var(--font-heading);
-			font-size: clamp(2.2rem, 5vw, 3rem);
+			font-size: 2.4rem;
 			font-weight: 400;
 		}
+	}
+
+	&__eyebrow {
+		margin: 0;
+		color: var(--color-home-eyebrow);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		line-height: 1.4;
+		text-transform: uppercase;
 	}
 
 	&__tabs {
